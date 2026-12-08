@@ -7,3 +7,5 @@ Serve the folder with `python3 -m http.server 8080`, then open `http://localhost
 Edit page copy, navigation, pricing, concepts or the email address in `scripts/build.py`. Run `python3 scripts/build.py` to regenerate the HTML and `node scripts/check.mjs` to verify links and assets. The generated pages are checked in and can be served from the repository root on a static host, including GitHub Pages.
 
 The work imagery is generated concept art. The project brief opens a prefilled email draft to the address supplied in the references.
+
+Cloudflare Workers uses `wrangler.jsonc`. The deploy command is `npx --yes wrangler deploy`. Its custom build copies the generated HTML and public assets into `dist/`.
