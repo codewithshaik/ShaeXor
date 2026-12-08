@@ -1,0 +1,9 @@
+# SHÆXOR
+
+A standalone creative agency website with nine HTML pages. The work archive leads to four independent concept studies. Services includes indicative investment and Studio explains the approach.
+
+Serve the folder with `python3 -m http.server 8080`, then open `http://localhost:8080`. No dependency installation is needed.
+
+Edit page copy, navigation, pricing, concepts or the email address in `scripts/build.py`. Run `python3 scripts/build.py` to regenerate the HTML and `node scripts/check.mjs` to verify links and assets. The generated pages are checked in and can be served from the repository root on a static host, including GitHub Pages.
+
+The work imagery is generated concept art. The project brief opens a prefilled email draft to the address supplied in the references.
