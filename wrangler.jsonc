@@ -6,5 +6,12 @@
   },
   "build": {
     "command": "node scripts/build-static.mjs"
-  }
+  },
+  "routes": [
+    {
+      "pattern": "shaexor.store",
+      "custom_domain": true
+    }
+  ],
+  "workers_dev": true
 }
