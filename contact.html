@@ -7,23 +7,33 @@
 <meta name="description" content="Contact SHÆXOR about brand strategy, identity, motion, campaigns and digital projects.">
 <meta property="og:title" content="Start a project | SHÆXOR">
 <meta property="og:description" content="Contact SHÆXOR about brand strategy, identity, motion, campaigns and digital projects.">
-<meta name="theme-color" content="#141310">
+<meta name="theme-color" content="#06070a">
 <link rel="stylesheet" href="assets/main.css">
 <script src="assets/main.js" defer></script>
+<script src="assets/fx.js" defer></script>
 </head>
 <body id="top">
+<canvas id="kinetic-metal-canvas" aria-hidden="true"></canvas>
 <a class="skip" href="#content">Skip to content</a>
 <header class="header"><div class="shell header-inner">
-  <a class="brand" href="index.html" aria-label="SHÆXOR home">SHÆ<span>X</span>OR<span class="brand-mark">™</span></a>
+  <a class="brand" href="index.html" aria-label="SHÆXOR home">
+  <svg class="brand-emblem" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+    <circle class="brand-ring" cx="22" cy="22" r="19" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="10 6" opacity="0.72"/>
+    <path class="brand-slash-a" d="M12 12 L32 32" stroke="#f3f5f8" stroke-width="3" stroke-linecap="square"/>
+    <path class="brand-slash-b" d="M32 12 L12 32" stroke="#4f6bff" stroke-width="3" stroke-linecap="square"/>
+    <rect class="brand-core" x="19" y="19" width="6" height="6" fill="#38bdf8"/>
+  </svg>
+  <span class="brand-wordmark">SHÆ<span class="brand-x">X</span>OR</span><span class="brand-mark">™</span>
+</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
   <nav id="navigation" aria-label="Main navigation"><a href="index.html">Home</a><a href="work.html">Work</a><a href="services.html">Services</a><a href="studio.html">Studio</a><a href="contact.html" aria-current="page">Contact</a></nav>
 </div></header>
 <main id="content">
 <section class="shell page-intro">
-    <p class="eyebrow">Contact</p><h1>Bring us<br><em>a good brief.</em></h1><p class="intro-copy">Tell us what you’re working on, what needs to change, and what a good outcome would look like.</p>
+    <p class="eyebrow" data-glitch-text>Contact</p><h1>Bring us<br><span class='aurora-text'>a good brief.</span></h1><p class="intro-copy" data-text-fade-scroll>Tell us what you’re working on, what needs to change, and what a good outcome would look like.</p>
     </section>
 <section class="shell contact-layout" aria-label="Project inquiry">
- <aside><h2>Email the studio</h2><a class="link email" href="mailto:hello@shaik.studio">hello@shaik.studio</a><p>New business, creative collaborations and projects worldwide.</p><a class="link" href="services.html#investment">View engagement starting points</a></aside>
+ <aside><h2>Email the studio</h2><a class="link email" href="mailto:hello@shaik.studio">hello@shaik.studio</a><p data-text-fade-scroll>New business, creative collaborations and projects worldwide.</p><a class="link" href="services.html#investment">View engagement starting points</a></aside>
  <form id="brief" class="brief" data-email="hello@shaik.studio" hidden>
    <div class="fields"><label>Your name<input required name="name" autocomplete="name"></label>
    <label>Email address<input required name="email" type="email" autocomplete="email"></label></div>
@@ -34,9 +44,32 @@
    <p id="brief-status" aria-live="polite">Your email app opens with the brief filled in.</p>
  </form>
 </section>
-</main>
+<section class="band globe-band" id="global-network" aria-label="Global network">
+  <div class="shell globe-grid" data-reveal>
+    <div class="globe-copy">
+      <p class="eyebrow" data-glitch-text>Global footprint</p>
+      <h2>Connected across <span class="aurora-text">time zones.</span></h2>
+      <p data-text-fade-scroll>Independent strategy, kinetic systems, film and interactive WebGL built with teams across seven creative hubs.</p>
+      <div class="globe-hubs">
+        <span>New York</span><span>London</span><span>Berlin</span><span>Dubai</span><span>Bengaluru</span><span>Tokyo</span><span>São Paulo</span>
+      </div>
+    </div>
+    <div class="globe-stage">
+      <canvas id="connection-globe-canvas" aria-label="Interactive 3D global connection globe"></canvas>
+      <div id="globe-tooltip" class="globe-tooltip" hidden></div>
+    </div>
+  </div>
+</section></main>
 <footer class="footer"><div class="shell footer-inner">
-  <a class="brand" href="index.html" aria-label="SHÆXOR home">SHÆ<span>X</span>OR</a>
+  <a class="brand" href="index.html" aria-label="SHÆXOR home">
+  <svg class="brand-emblem" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+    <circle class="brand-ring" cx="22" cy="22" r="19" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="10 6" opacity="0.72"/>
+    <path class="brand-slash-a" d="M12 12 L32 32" stroke="#f3f5f8" stroke-width="3" stroke-linecap="square"/>
+    <path class="brand-slash-b" d="M32 12 L12 32" stroke="#4f6bff" stroke-width="3" stroke-linecap="square"/>
+    <rect class="brand-core" x="19" y="19" width="6" height="6" fill="#38bdf8"/>
+  </svg>
+  <span class="brand-wordmark">SHÆ<span class="brand-x">X</span>OR</span>
+</a>
   <p>Independent creative agency.</p>
   <a href="mailto:hello@shaik.studio">hello@shaik.studio</a>
   <a href="#top">Back to top</a>

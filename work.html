@@ -7,20 +7,30 @@
 <meta name="description" content="Explore SHÆXOR&#x27;s independent identity, digital and campaign concepts, with creative direction and design studies.">
 <meta property="og:title" content="Selected work | SHÆXOR">
 <meta property="og:description" content="Explore SHÆXOR&#x27;s independent identity, digital and campaign concepts, with creative direction and design studies.">
-<meta name="theme-color" content="#141310">
+<meta name="theme-color" content="#06070a">
 <link rel="stylesheet" href="assets/main.css">
 <script src="assets/main.js" defer></script>
+<script src="assets/fx.js" defer></script>
 </head>
 <body id="top">
+<canvas id="kinetic-metal-canvas" aria-hidden="true"></canvas>
 <a class="skip" href="#content">Skip to content</a>
 <header class="header"><div class="shell header-inner">
-  <a class="brand" href="index.html" aria-label="SHÆXOR home">SHÆ<span>X</span>OR<span class="brand-mark">™</span></a>
+  <a class="brand" href="index.html" aria-label="SHÆXOR home">
+  <svg class="brand-emblem" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+    <circle class="brand-ring" cx="22" cy="22" r="19" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="10 6" opacity="0.72"/>
+    <path class="brand-slash-a" d="M12 12 L32 32" stroke="#f3f5f8" stroke-width="3" stroke-linecap="square"/>
+    <path class="brand-slash-b" d="M32 12 L12 32" stroke="#4f6bff" stroke-width="3" stroke-linecap="square"/>
+    <rect class="brand-core" x="19" y="19" width="6" height="6" fill="#38bdf8"/>
+  </svg>
+  <span class="brand-wordmark">SHÆ<span class="brand-x">X</span>OR</span><span class="brand-mark">™</span>
+</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
   <nav id="navigation" aria-label="Main navigation"><a href="index.html">Home</a><a href="work.html" aria-current="page">Work</a><a href="services.html">Services</a><a href="studio.html">Studio</a><a href="contact.html">Contact</a></nav>
 </div></header>
 <main id="content">
 <section class="shell page-intro">
-    <p class="eyebrow">Work</p><h1>Worlds with<br><em>a point of view.</em></h1><p class="intro-copy">Four independent concept studies in identity, digital experiences and campaigns.</p>
+    <p class="eyebrow" data-glitch-text>Work</p><h1>Worlds with<br><span class='aurora-text'>a point of view.</span></h1><p class="intro-copy" data-text-fade-scroll>Four independent concept studies in identity, digital experiences and campaigns.</p>
     </section>
 <section class="shell work-list" aria-label="Creative concepts">
   <div class="filters" aria-label="Filter concepts" role="group" hidden>
@@ -28,28 +38,71 @@
   </div><p id="work-status" class="sr-only" aria-live="polite"></p>
   <div class="work-grid"><article class="work-card" data-category="Identity" data-reveal>
 <a href="after-hours.html">
-  <div class="work-image"><img src="assets/after-hours.webp" alt="Red and blue laser light inside an underground installation" width="722" height="540" loading="lazy"></div>
+  <div class="work-image" data-water-hover><div class="typo-poster" aria-label="After Hours typographic study">
+  <div class="typo-meta"><span>CONCEPT // 01</span><strong>Identity</strong></div>
+  <div class="typo-poster-bg" aria-hidden="true">01</div>
+  <div class="typo-poster-title">AFTER<br>HOURS</div>
+  <div class="typo-poster-foot"><span>Brand world · Campaign</span><span>SHÆXOR SYSTEM</span></div>
+</div></div>
   <div class="work-label"><div><p class="eyebrow">Concept · Identity</p><h3>After Hours</h3></div><span class="project-link">View concept</span></div>
 </a></article><article class="work-card" data-category="Identity" data-reveal>
 <a href="form-function.html">
-  <div class="work-image"><img src="assets/form-function.webp" alt="A brushed metal sculpture meeting cream concrete in hard daylight" width="722" height="540" loading="lazy"></div>
+  <div class="work-image" data-water-hover><div class="typo-poster" aria-label="Form / Function typographic study">
+  <div class="typo-meta"><span>CONCEPT // 02</span><strong>Identity</strong></div>
+  <div class="typo-poster-bg" aria-hidden="true">02</div>
+  <div class="typo-poster-title">FORM /<br>FUNCTION</div>
+  <div class="typo-poster-foot"><span>Strategy · Art direction</span><span>SHÆXOR SYSTEM</span></div>
+</div></div>
   <div class="work-label"><div><p class="eyebrow">Concept · Identity</p><h3>Form / Function</h3></div><span class="project-link">View concept</span></div>
 </a></article><article class="work-card" data-category="Digital" data-reveal>
 <a href="new-ritual.html">
-  <div class="work-image"><img src="assets/new-ritual.webp" alt="A dark glass orb with an indigo ripple on a studio plinth" width="722" height="540" loading="lazy"></div>
+  <div class="work-image" data-water-hover><div class="typo-poster" aria-label="New Ritual typographic study">
+  <div class="typo-meta"><span>CONCEPT // 03</span><strong>Digital</strong></div>
+  <div class="typo-poster-bg" aria-hidden="true">03</div>
+  <div class="typo-poster-title">NEW<br>RITUAL</div>
+  <div class="typo-poster-foot"><span>Digital experience · Motion</span><span>SHÆXOR SYSTEM</span></div>
+</div></div>
   <div class="work-label"><div><p class="eyebrow">Concept · Digital</p><h3>New Ritual</h3></div><span class="project-link">View concept</span></div>
 </a></article><article class="work-card" data-category="Campaign" data-reveal>
 <a href="somewhere-else.html">
-  <div class="work-image"><img src="assets/somewhere-else.webp" alt="A silver installation beside a desert road at dusk" width="722" height="540" loading="lazy"></div>
+  <div class="work-image" data-water-hover><div class="typo-poster" aria-label="Somewhere Else typographic study">
+  <div class="typo-meta"><span>CONCEPT // 04</span><strong>Campaign</strong></div>
+  <div class="typo-poster-bg" aria-hidden="true">04</div>
+  <div class="typo-poster-title">SOMEWHERE<br>ELSE</div>
+  <div class="typo-poster-foot"><span>Campaign · Film · Content</span><span>SHÆXOR SYSTEM</span></div>
+</div></div>
   <div class="work-label"><div><p class="eyebrow">Concept · Campaign</p><h3>Somewhere Else</h3></div><span class="project-link">View concept</span></div>
 </a></article></div>
-</section><section class="band invite"><div class="shell" data-reveal>
-    <p class="eyebrow">New business and collaborations</p>
+</section><section class="band invite" data-gradient-bars><div class="shell" data-reveal>
+    <p class="eyebrow" data-glitch-text>New business and collaborations</p>
     <h2>Put your brief in motion.</h2><a class="button light" href="contact.html">Start a project</a>
     </div></section>
-</main>
+<section class="band globe-band" id="global-network" aria-label="Global network">
+  <div class="shell globe-grid" data-reveal>
+    <div class="globe-copy">
+      <p class="eyebrow" data-glitch-text>Global footprint</p>
+      <h2>Connected across <span class="aurora-text">time zones.</span></h2>
+      <p data-text-fade-scroll>Independent strategy, kinetic systems, film and interactive WebGL built with teams across seven creative hubs.</p>
+      <div class="globe-hubs">
+        <span>New York</span><span>London</span><span>Berlin</span><span>Dubai</span><span>Bengaluru</span><span>Tokyo</span><span>São Paulo</span>
+      </div>
+    </div>
+    <div class="globe-stage">
+      <canvas id="connection-globe-canvas" aria-label="Interactive 3D global connection globe"></canvas>
+      <div id="globe-tooltip" class="globe-tooltip" hidden></div>
+    </div>
+  </div>
+</section></main>
 <footer class="footer"><div class="shell footer-inner">
-  <a class="brand" href="index.html" aria-label="SHÆXOR home">SHÆ<span>X</span>OR</a>
+  <a class="brand" href="index.html" aria-label="SHÆXOR home">
+  <svg class="brand-emblem" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+    <circle class="brand-ring" cx="22" cy="22" r="19" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="10 6" opacity="0.72"/>
+    <path class="brand-slash-a" d="M12 12 L32 32" stroke="#f3f5f8" stroke-width="3" stroke-linecap="square"/>
+    <path class="brand-slash-b" d="M32 12 L12 32" stroke="#4f6bff" stroke-width="3" stroke-linecap="square"/>
+    <rect class="brand-core" x="19" y="19" width="6" height="6" fill="#38bdf8"/>
+  </svg>
+  <span class="brand-wordmark">SHÆ<span class="brand-x">X</span>OR</span>
+</a>
   <p>Independent creative agency.</p>
   <a href="mailto:hello@shaik.studio">hello@shaik.studio</a>
   <a href="#top">Back to top</a>
