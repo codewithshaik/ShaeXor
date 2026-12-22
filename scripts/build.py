@@ -103,7 +103,8 @@ def story():
       <div class="intro-name">
         <p class="hello">Hello, I’m</p>
         <h1>Shaik<br>Subhani</h1>
-        <p class="roles">Software engineer<br>Visual creator</p>
+        <p class="roles">Founder of ShaeXor<br>and <a href="https://autoaiclipper.com/" target="_blank" rel="noopener">AutoAIClipper</a></p>
+        <a class="link portfolio" href="https://mrshaik.shaexor.store/" target="_blank" rel="noopener">See my portfolio</a>
       </div>
       <div class="intro-side">
         <p class="place"><span class="spark" aria-hidden="true"></span>Hyderabad, India</p>
