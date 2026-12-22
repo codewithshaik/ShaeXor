@@ -1,0 +1,13 @@
+{
+  "name": "shaexor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:scene": "esbuild src/scene.js --bundle --minify --format=iife --target=es2022 --legal-comments=eof --outfile=assets/scene.js",
+    "check": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "three": "0.188.0"
+  }
+}
