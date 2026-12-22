@@ -4,7 +4,7 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = matchMedia('(any-hover: hover) and (pointer: fine)');
 
-  /* 1. KINETIC METAL FLOW — Sleek Liquid Chrome & Cobalt WebGL Background */
+  /* 1. KINETIC METAL FLOW — Sleek Liquid Chrome & Crimson WebGL Background */
   function initKineticMetal() {
     const canvas = document.getElementById('kinetic-metal-canvas');
     if (!canvas) return;
@@ -61,13 +61,13 @@
 
         float ridge = smoothstep(0.36, 0.82, f);
         float highlight = pow(max(0.0, 1.0 - abs(f - 0.56) * 5.2), 3.0);
-        vec3 base = vec3(0.022, 0.026, 0.040);
-        vec3 slate = vec3(0.08, 0.11, 0.22) * ridge * 0.72;
-        vec3 chrome = vec3(0.78, 0.84, 0.94) * highlight * 0.28;
-        vec3 cobalt = vec3(0.31, 0.42, 1.0) * pow(highlight, 1.8) * 0.34;
+        vec3 base = vec3(0.020, 0.014, 0.014);
+        vec3 slate = vec3(0.20, 0.03, 0.035) * ridge * 0.72;
+        vec3 chrome = vec3(0.92, 0.62, 0.58) * highlight * 0.17;
+        vec3 crimson = vec3(0.92, 0.06, 0.08) * pow(highlight, 1.8) * 0.34;
 
         float vig = 1.0 - smoothstep(0.34, 1.25, length(uv - 0.5) * 1.32);
-        vec3 col = (base + slate + chrome + cobalt) * (0.62 + 0.38 * vig);
+        vec3 col = (base + slate + chrome + crimson) * (0.62 + 0.38 * vig);
         gl_FragColor = vec4(col, 0.94);
       }
     `;
@@ -120,7 +120,13 @@
     }
 
     const start = performance.now();
+    const root = document.documentElement;
     function frame(now) {
+      // The 3D story covers this canvas, so leave the GPU to it.
+      if (root.classList.contains('story-active') || root.classList.contains('motion-paused')) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
       mx += (tx - mx) * 0.05;
       my += (ty - my) * 0.05;
       gl.uniform2f(uRes, width, height);
@@ -136,7 +142,7 @@
     });
   }
 
-  /* 2. MISPRINT BACKGROUND — Risograph Cobalt / Cyan / Silver Ink Separation */
+  /* 2. MISPRINT BACKGROUND — Risograph Crimson / Ember / Cream Ink Separation */
   function initMisprintBackground() {
     const hosts = document.querySelectorAll('[data-misprint-bg]');
     hosts.forEach(host => {
@@ -190,9 +196,9 @@
         const cy = py * h;
 
         const layers = [
-          { color: 'rgba(79, 107, 255, 0.22)', ox: Math.cos(t) * shift, oy: Math.sin(t * 1.1) * shift },
-          { color: 'rgba(56, 189, 248, 0.18)', ox: -Math.cos(t * 0.9) * shift, oy: -Math.sin(t) * shift },
-          { color: 'rgba(243, 245, 248, 0.08)', ox: Math.sin(t * 0.7) * shift * 0.5, oy: Math.cos(t * 0.8) * shift * 0.5 },
+          { color: 'rgba(226, 18, 28, 0.22)', ox: Math.cos(t) * shift, oy: Math.sin(t * 1.1) * shift },
+          { color: 'rgba(255, 74, 60, 0.18)', ox: -Math.cos(t * 0.9) * shift, oy: -Math.sin(t) * shift },
+          { color: 'rgba(246, 238, 230, 0.08)', ox: Math.sin(t * 0.7) * shift * 0.5, oy: Math.cos(t * 0.8) * shift * 0.5 },
         ];
 
         const step = Math.max(18, Math.floor(w / 46));
@@ -282,7 +288,7 @@
           }
           ctx.save();
           ctx.lineWidth = Math.max(1.4, 3.6 * rp.alpha);
-          ctx.strokeStyle = `rgba(56, 189, 248, ${(rp.alpha * 0.55).toFixed(3)})`;
+          ctx.strokeStyle = `rgba(255, 74, 60, ${(rp.alpha * 0.55).toFixed(3)})`;
           ctx.beginPath();
           ctx.arc(rp.x - 1.5, rp.y, rp.r, 0, Math.PI * 2);
           ctx.stroke();
@@ -418,7 +424,7 @@
     nodes.forEach(n => io.observe(n));
   }
 
-  /* 8. CONNECTION GLOBE 3D — Cobalt & Silver Interactive 3D Globe */
+  /* 8. CONNECTION GLOBE 3D — Crimson & Cream Interactive 3D Globe */
   function initConnectionGlobe() {
     const canvas = document.getElementById('connection-globe-canvas');
     const tooltip = document.getElementById('globe-tooltip');
@@ -541,15 +547,15 @@
       const cx = w * 0.5, cy = h * 0.5;
 
       const glow = ctx.createRadialGradient(cx, cy, radius * 0.68, cx, cy, radius * 1.24);
-      glow.addColorStop(0, 'rgba(79, 107, 255, 0.16)');
-      glow.addColorStop(0.65, 'rgba(56, 189, 248, 0.08)');
-      glow.addColorStop(1, 'rgba(6, 7, 10, 0)');
+      glow.addColorStop(0, 'rgba(226, 18, 28, 0.16)');
+      glow.addColorStop(0.65, 'rgba(255, 74, 60, 0.08)');
+      glow.addColorStop(1, 'rgba(5, 4, 4, 0)');
       ctx.fillStyle = glow;
       ctx.beginPath();
       ctx.arc(cx, cy, radius * 1.24, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.strokeStyle = 'rgba(79, 107, 255, 0.28)';
+      ctx.strokeStyle = 'rgba(226, 18, 28, 0.28)';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.arc(cx, cy, radius, 0, Math.PI * 2);
@@ -584,7 +590,7 @@
           if (!started) { ctx.moveTo(p.x, p.y); started = true; }
           else ctx.lineTo(p.x, p.y);
         }
-        ctx.strokeStyle = i % 2 === 0 ? 'rgba(56, 189, 248, 0.65)' : 'rgba(79, 107, 255, 0.55)';
+        ctx.strokeStyle = i % 2 === 0 ? 'rgba(255, 74, 60, 0.65)' : 'rgba(226, 18, 28, 0.55)';
         ctx.lineWidth = 1.5;
         ctx.stroke();
 
@@ -606,18 +612,18 @@
         const isHit = dist < 24;
         if (isHit) hoveredHub = { hub, x: p.x, y: p.y };
 
-        ctx.fillStyle = isHit ? '#ffffff' : '#38bdf8';
+        ctx.fillStyle = isHit ? '#ffffff' : '#ff4a3c';
         ctx.beginPath();
         ctx.arc(p.x, p.y, isHit ? 5.5 : 3.8, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.strokeStyle = 'rgba(79, 107, 255, 0.55)';
+        ctx.strokeStyle = 'rgba(226, 18, 28, 0.55)';
         ctx.lineWidth = 1.2;
         ctx.beginPath();
         ctx.arc(p.x, p.y, isHit ? 11 : 7.5, 0, Math.PI * 2);
         ctx.stroke();
 
-        ctx.fillStyle = 'rgba(243, 245, 248, 0.88)';
+        ctx.fillStyle = 'rgba(246, 238, 230, 0.88)';
         ctx.font = '700 11px "Space Mono", monospace';
         ctx.fillText(hub.name.toUpperCase(), p.x + 10, p.y + 4);
       }

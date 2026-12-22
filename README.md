@@ -8,4 +8,6 @@ Edit page copy, navigation, pricing, concepts or the email address in `scripts/b
 
 The work imagery is generated concept art. The project brief opens a prefilled email draft to the address supplied in the references.
 
+The home page opens with a 3D scroll story. Its source is `src/scene.js`, bundled into the checked-in `assets/scene.js`. To change it, run `npm install` once, then `npm run build:scene`. Without WebGL the same panels show as ordinary sections, and reduced-motion visitors get still frames. `assets/shaik-subhani.webp` is the cut-out portrait. NULL, the speaker in the story, is a concept product.
+
 Cloudflare Workers uses `wrangler.jsonc`. The deploy command is `npx --yes wrangler deploy`. Its custom build copies the generated HTML and public assets into `dist/`.

@@ -7,10 +7,11 @@
 <meta name="description" content="SHÆXOR builds brand strategy, identity, motion, campaigns and digital experiences for teams with a point of view.">
 <meta property="og:title" content="Independent creative agency | SHÆXOR">
 <meta property="og:description" content="SHÆXOR builds brand strategy, identity, motion, campaigns and digital experiences for teams with a point of view.">
-<meta name="theme-color" content="#06070a">
+<meta name="theme-color" content="#050404">
 <link rel="stylesheet" href="assets/main.css">
 <script src="assets/main.js" defer></script>
 <script src="assets/fx.js" defer></script>
+<script src="assets/scene.js" defer></script>
 </head>
 <body id="top">
 <canvas id="kinetic-metal-canvas" aria-hidden="true"></canvas>
@@ -18,10 +19,10 @@
 <header class="header"><div class="shell header-inner">
   <a class="brand" href="index.html" aria-label="SHÆXOR home">
   <svg class="brand-emblem" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-    <circle class="brand-ring" cx="22" cy="22" r="19" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="10 6" opacity="0.72"/>
-    <path class="brand-slash-a" d="M12 12 L32 32" stroke="#f3f5f8" stroke-width="3" stroke-linecap="square"/>
-    <path class="brand-slash-b" d="M32 12 L12 32" stroke="#4f6bff" stroke-width="3" stroke-linecap="square"/>
-    <rect class="brand-core" x="19" y="19" width="6" height="6" fill="#38bdf8"/>
+    <circle class="brand-ring" cx="22" cy="22" r="19" stroke="#ff4a3c" stroke-width="1.5" stroke-dasharray="10 6" opacity="0.72"/>
+    <path class="brand-slash-a" d="M12 12 L32 32" stroke="#f6eee6" stroke-width="3" stroke-linecap="square"/>
+    <path class="brand-slash-b" d="M32 12 L12 32" stroke="#e2121c" stroke-width="3" stroke-linecap="square"/>
+    <rect class="brand-core" x="19" y="19" width="6" height="6" fill="#ff4a3c"/>
   </svg>
   <span class="brand-wordmark">SHÆ<span class="brand-x">X</span>OR</span><span class="brand-mark">™</span>
 </a>
@@ -29,29 +30,50 @@
   <nav id="navigation" aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="work.html">Work</a><a href="services.html">Services</a><a href="studio.html">Studio</a><a href="contact.html">Contact</a></nav>
 </div></header>
 <main id="content">
-<section class="shell hero">
-  <div class="hero-copy"><p class="eyebrow" data-glitch-text><span class="signal"></span> Independent creative agency</p>
-  <h1>MAKE<br>SOMETHING<br><span class="aurora-text">MATTER.</span></h1>
-  <p data-text-fade-scroll>Strategy, identity, motion and digital experiences for brands with a point of view.</p>
-  <div class="actions"><a class="button light" href="work.html">Explore the work</a><a class="link" href="contact.html">Start a project</a></div></div>
-  <div class="hero-art" data-water-hover><div class="typo-stage" aria-label="SHÆXOR kinetic typographic showcase">
-  <div class="typo-meta"><span>SYSTEM // INDEX</span><strong>2026 EDITION</strong></div>
-  <div class="typo-hero-stack">
-    <div class="typo-stretch-line"><span>SHÆXOR</span><small>01</small></div>
-    <div class="typo-stretch-line"><span class="ghost">STRATEGY</span><small>02</small></div>
-    <div class="typo-stretch-line"><span>IDENTITY</span><small>03</small></div>
-    <div class="typo-stretch-line"><span class="ghost">MOTION</span><small>04</small></div>
-    <div class="typo-stretch-line"><span>DIGITAL</span><small>05</small></div>
+<section class="story" id="story" aria-label="SHÆXOR in motion">
+  <div class="story-stage">
+    <canvas class="story-canvas" aria-hidden="true"></canvas>
+    <div class="story-word" aria-hidden="true"><span>SHÆXOR</span></div>
+    <img class="story-portrait" src="assets/shaik-subhani.webp" width="1000" height="897" alt="Portrait of Shaik Subhani in a black shirt and blazer, wearing glasses" fetchpriority="high">
+    <div class="story-shade" aria-hidden="true"></div>
+    <div class="story-panel story-panel--intro is-on">
+      <div class="intro-name">
+        <p class="hello">Hello, I’m</p>
+        <h1>Shaik<br>Subhani</h1>
+        <p class="roles">Software engineer<br>Visual creator</p>
+      </div>
+      <div class="intro-side">
+        <p class="place"><span class="spark" aria-hidden="true"></span>Hyderabad, India</p>
+        <p>Strategy, identity, motion and digital experiences for brands with a point of view.</p>
+        <div class="actions"><a class="button light" href="work.html">Explore the work</a><a class="link" href="contact.html">Start a project</a></div>
+      </div>
+    </div>
+    <div class="story-panel">
+      <h2>Make<br>something<br><span class="aurora-text">matter.</span></h2>
+      <p>Most products move in step with everyone else. We find the one move that breaks yours out of the crowd.</p>
+    </div>
+    <div class="story-panel">
+      <h2>Match the<br>crowd and you<br><span class="aurora-text">cancel out.</span></h2>
+      <p>Two shapes meet. Where they match, they disappear. Where they differ, they light up. That is XOR, and it is how we look for what only your product can say.</p>
+    </div>
+    <div class="story-panel">
+      <h2>We make<br>people look<br><span class="aurora-text">closer.</span></h2>
+      <p>NULL is a concept speaker we invented to show product motion. Scroll to take it apart. Drag to turn it.</p>
+      <div class="actions"><a class="button light" href="contact.html">Start a project</a></div>
+    </div>
+    <div class="story-labels" aria-hidden="true">
+      <span data-part="dial">Touch dial</span><span data-part="drivers">Twin drivers</span><span data-part="shell">Woven shell</span><span data-part="base">Weighted base</span>
+    </div>
+    <button class="story-motion" type="button" hidden>Pause motion</button>
   </div>
-  <div class="typo-poster-foot"><span>INDEPENDENT PRACTICE</span><span>7 GLOBAL HUBS</span></div>
-</div></div>
 </section>
 <div class="discipline-line"><div class="shell"><span>Strategy</span><span>Identity</span><span>Motion</span><span>Campaigns</span><span>Digital</span></div></div>
 <section class="shell block">
-  <div class="section-heading" data-reveal><div><p class="eyebrow" data-glitch-text>Concept work</p><h2>Ideas in <span class="aurora-text">motion.</span></h2></div><a class="link" href="work.html">All work</a></div>
+  <div class="section-heading" data-reveal><div><p class="eyebrow" data-glitch-text>Concept work</p><h2>Selected <span class="aurora-text">projects</span></h2></div><a class="link" href="work.html">All work</a></div>
   <div class="work-grid"><article class="work-card" data-category="Identity" data-reveal>
 <a href="after-hours.html">
   <div class="work-image" data-water-hover><div class="typo-poster" aria-label="After Hours typographic study">
+  <img class="typo-art" src="assets/after-hours.webp" width="722" height="540" alt="" loading="lazy">
   <div class="typo-meta"><span>CONCEPT // 01</span><strong>Identity</strong></div>
   <div class="typo-poster-bg" aria-hidden="true">01</div>
   <div class="typo-poster-title">AFTER<br>HOURS</div>
@@ -61,14 +83,43 @@
 </a></article><article class="work-card" data-category="Identity" data-reveal>
 <a href="form-function.html">
   <div class="work-image" data-water-hover><div class="typo-poster" aria-label="Form / Function typographic study">
+  <img class="typo-art" src="assets/form-function.webp" width="722" height="540" alt="" loading="lazy">
   <div class="typo-meta"><span>CONCEPT // 02</span><strong>Identity</strong></div>
   <div class="typo-poster-bg" aria-hidden="true">02</div>
   <div class="typo-poster-title">FORM /<br>FUNCTION</div>
   <div class="typo-poster-foot"><span>Strategy · Art direction</span><span>SHÆXOR SYSTEM</span></div>
 </div></div>
   <div class="work-label"><div><p class="eyebrow">Concept · Identity</p><h3>Form / Function</h3></div><span class="project-link">View concept</span></div>
+</a></article><article class="work-card" data-category="Digital" data-reveal>
+<a href="new-ritual.html">
+  <div class="work-image" data-water-hover><div class="typo-poster" aria-label="New Ritual typographic study">
+  <img class="typo-art" src="assets/new-ritual.webp" width="722" height="540" alt="" loading="lazy">
+  <div class="typo-meta"><span>CONCEPT // 03</span><strong>Digital</strong></div>
+  <div class="typo-poster-bg" aria-hidden="true">03</div>
+  <div class="typo-poster-title">NEW<br>RITUAL</div>
+  <div class="typo-poster-foot"><span>Digital experience · Motion</span><span>SHÆXOR SYSTEM</span></div>
+</div></div>
+  <div class="work-label"><div><p class="eyebrow">Concept · Digital</p><h3>New Ritual</h3></div><span class="project-link">View concept</span></div>
+</a></article><article class="work-card" data-category="Campaign" data-reveal>
+<a href="somewhere-else.html">
+  <div class="work-image" data-water-hover><div class="typo-poster" aria-label="Somewhere Else typographic study">
+  <img class="typo-art" src="assets/somewhere-else.webp" width="722" height="540" alt="" loading="lazy">
+  <div class="typo-meta"><span>CONCEPT // 04</span><strong>Campaign</strong></div>
+  <div class="typo-poster-bg" aria-hidden="true">04</div>
+  <div class="typo-poster-title">SOMEWHERE<br>ELSE</div>
+  <div class="typo-poster-foot"><span>Campaign · Film · Content</span><span>SHÆXOR SYSTEM</span></div>
+</div></div>
+  <div class="work-label"><div><p class="eyebrow">Concept · Campaign</p><h3>Somewhere Else</h3></div><span class="project-link">View concept</span></div>
 </a></article></div>
 </section>
+<section class="band process-band"><div class="shell process-layout">
+  <div class="process-main"><h2>Work process</h2><ol class="process-line"><li><h3>Listen closely</h3><p>Get close to the brief, the audience and the category. Identify the question worth solving.</p></li><li><h3>Find the signal</h3><p>Set a strategic direction that gives the identity, message and experience something to stand on.</p></li><li><h3>Make it tangible</h3><p>Prototype across mediums and refine the details together until the system holds up.</p></li><li><h3>Make it matter</h3><p>Plan the rollout across channels, document the system and give your team a way to keep using it.</p></li></ol></div>
+  <aside class="quote-panel">
+    <blockquote>Match the crowd and you cancel out.</blockquote>
+    <p class="signature">Shaik</p>
+    <a class="link" href="studio.html">Why SHÆXOR?</a>
+  </aside>
+</div></section>
 <section class="band studio-band" data-misprint-bg><div class="shell studio-feature" data-reveal>
   <div><p class="eyebrow" data-glitch-text>The studio</p><h2>A point of view<br>changes the work.</h2></div>
   <div><p data-text-fade-scroll>SHÆXOR brings strategy, design, film and technology to the same table. We work from the first positioning question through the smallest detail of a launch.</p><a class="link" href="studio.html">Meet the studio</a></div>
@@ -96,10 +147,10 @@
 <footer class="footer"><div class="shell footer-inner">
   <a class="brand" href="index.html" aria-label="SHÆXOR home">
   <svg class="brand-emblem" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-    <circle class="brand-ring" cx="22" cy="22" r="19" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="10 6" opacity="0.72"/>
-    <path class="brand-slash-a" d="M12 12 L32 32" stroke="#f3f5f8" stroke-width="3" stroke-linecap="square"/>
-    <path class="brand-slash-b" d="M32 12 L12 32" stroke="#4f6bff" stroke-width="3" stroke-linecap="square"/>
-    <rect class="brand-core" x="19" y="19" width="6" height="6" fill="#38bdf8"/>
+    <circle class="brand-ring" cx="22" cy="22" r="19" stroke="#ff4a3c" stroke-width="1.5" stroke-dasharray="10 6" opacity="0.72"/>
+    <path class="brand-slash-a" d="M12 12 L32 32" stroke="#f6eee6" stroke-width="3" stroke-linecap="square"/>
+    <path class="brand-slash-b" d="M32 12 L12 32" stroke="#e2121c" stroke-width="3" stroke-linecap="square"/>
+    <rect class="brand-core" x="19" y="19" width="6" height="6" fill="#ff4a3c"/>
   </svg>
   <span class="brand-wordmark">SHÆ<span class="brand-x">X</span>OR</span>
 </a>

@@ -1,12 +1,15 @@
-// Home page 3D story: the crowd, the gate, the product.
+// Home page 3D story: the portrait and the stretched word, the crowd, the gate, the product.
 // Bundled into assets/scene.js by `npm run build:scene`.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import WORD from './word.json';
 
-const COBALT = 0x4f6bff;
-const CYAN = 0x38bdf8;
-const NIGHT = 0x06070a;
-const STILLS = [0, 0.52, 0.89]; // one resting frame per panel, used for reduced motion
+const RED = 0xe2121c;
+const EMBER = 0xff4a3c;
+const CREAM = 0xf6eee6;
+const NIGHT = 0x050404;
+const OPENING = 0.17; // share of the scroll that belongs to the portrait
+const STILLS = [0, 0.2, 0.6, 0.908]; // one resting frame per panel, used for reduced motion
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const mix = (a, b, t) => a + (b - a) * t;
@@ -15,7 +18,7 @@ const span = (p, a, b) => ease(clamp((p - a) / (b - a)));
 
 function studioLight(renderer) {
   const room = new THREE.Scene();
-  room.background = new THREE.Color(0x05060a);
+  room.background = new THREE.Color(0x060303);
   const strip = (color, power, w, h, x, y, z) => {
     const m = new THREE.Mesh(
       new THREE.PlaneGeometry(w, h),
@@ -25,12 +28,12 @@ function studioLight(renderer) {
     m.lookAt(0, 0, 0);
     room.add(m);
   };
-  strip(0xf3f5f8, 9, 7, 2.2, 0, 8, 2);
-  strip(0xdfe6ff, 7, 1.2, 9, -8, 1, 4);
-  strip(COBALT, 9, 2.4, 8, 8, 0, 1);
-  strip(CYAN, 5, 6, 0.8, 2, -7, 4);
-  strip(0xf3f5f8, 3, 0.6, 7, 4, 2, 8);
-  strip(COBALT, 3, 9, 1.4, 0, 3, -9);
+  strip(CREAM, 9, 7, 2.2, 0, 8, 2);
+  strip(0xffe4dc, 7, 1.2, 9, -8, 1, 4);
+  strip(RED, 9, 2.4, 8, 8, 0, 1);
+  strip(EMBER, 5, 6, 0.8, 2, -7, 4);
+  strip(CREAM, 3, 0.6, 7, 4, 2, 8);
+  strip(RED, 3, 9, 1.4, 0, 3, -9);
   const pmrem = new THREE.PMREMGenerator(renderer);
   const texture = pmrem.fromScene(room, 0.03).texture;
   pmrem.dispose();
@@ -59,7 +62,7 @@ function makeCrowd(small) {
   const cols = small ? 25 : 37, rows = small ? 25 : 31, gap = 1.16;
   const mesh = new THREE.InstancedMesh(
     new THREE.CapsuleGeometry(0.28, 0.7, 5, small ? 12 : 18),
-    new THREE.MeshStandardMaterial({ color: 0x59606f, metalness: 0.92, roughness: 0.3 }),
+    new THREE.MeshStandardMaterial({ color: 0x5a5151, metalness: 0.92, roughness: 0.3 }),
     cols * rows - 1,
   );
   mesh.frustumCulled = false;
@@ -105,7 +108,7 @@ function makeGate() {
       uOther: { value: new THREE.Matrix4() }, uHalf: { value: half }, uBevel: { value: bevel }, uGlow: { value: 1 },
     };
     const material = new THREE.MeshStandardMaterial({
-      color: sign < 0 ? 0xe9edf5 : 0x8c9cff, metalness: 1, roughness: 0.16, side: THREE.DoubleSide,
+      color: sign < 0 ? 0xf3ece6 : 0xe0303a, metalness: 1, roughness: 0.16, side: THREE.DoubleSide,
     });
     material.onBeforeCompile = shader => {
       Object.assign(shader.uniforms, uniforms);
@@ -120,7 +123,7 @@ function makeGate() {
           if (overlap && abs(vSelf.z) > uHalf.z - uBevel * 1.05) discard;`)
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
           float away = length(max(reach, 0.0));
-          vec3 edge = mix(vec3(0.22, 0.74, 0.97), vec3(0.31, 0.42, 1.0), clamp(away * 2.5, 0.0, 1.0));
+          vec3 edge = mix(vec3(1.0, 0.36, 0.24), vec3(0.9, 0.05, 0.08), clamp(away * 2.5, 0.0, 1.0));
           totalEmissiveRadiance += overlap ? edge * 0.55 * uGlow : edge * (exp(-away * 16.0) * 2.4 + exp(-away * 3.2) * 0.4) * uGlow;`);
     };
     const mesh = new THREE.Mesh(geometry, material);
@@ -149,7 +152,7 @@ function makeSpeaker() {
   const g = weave.getContext('2d');
   g.fillStyle = '#fff';
   g.fillRect(0, 0, 64, 64);
-  g.fillStyle = '#10131f';
+  g.fillStyle = '#180606';
   for (const [x, y] of [[16, 16], [48, 48]]) { g.beginPath(); g.arc(x, y, 10, 0, 7); g.fill(); }
   const holes = new THREE.CanvasTexture(weave);
   holes.wrapS = holes.wrapT = THREE.RepeatWrapping;
@@ -157,11 +160,11 @@ function makeSpeaker() {
   holes.colorSpace = THREE.SRGBColorSpace;
   holes.anisotropy = 8;
 
-  const cobalt = new THREE.MeshStandardMaterial({ color: 0x3550ff, metalness: 0.72, roughness: 0.27, emissive: COBALT, emissiveIntensity: 0.3 });
-  const shellMat = new THREE.MeshStandardMaterial({ color: 0x4a63ff, metalness: 0.6, roughness: 0.4, map: holes, bumpMap: holes, bumpScale: 1.5, emissive: COBALT, emissiveMap: holes, emissiveIntensity: 0.3, side: THREE.DoubleSide });
-  const silver = new THREE.MeshStandardMaterial({ color: 0xdfe4ee, metalness: 1, roughness: 0.2 });
-  const black = new THREE.MeshStandardMaterial({ color: 0x232838, metalness: 0.55, roughness: 0.42 });
-  const light = new THREE.MeshBasicMaterial({ color: 0x8fdcff });
+  const crimson = new THREE.MeshStandardMaterial({ color: 0xc40d17, metalness: 0.72, roughness: 0.27, emissive: RED, emissiveIntensity: 0.3 });
+  const shellMat = new THREE.MeshStandardMaterial({ color: 0xd8141f, metalness: 0.6, roughness: 0.4, map: holes, bumpMap: holes, bumpScale: 1.5, emissive: RED, emissiveMap: holes, emissiveIntensity: 0.3, side: THREE.DoubleSide });
+  const silver = new THREE.MeshStandardMaterial({ color: 0xece4de, metalness: 1, roughness: 0.2 });
+  const black = new THREE.MeshStandardMaterial({ color: 0x2a2222, metalness: 0.55, roughness: 0.42 });
+  const light = new THREE.MeshBasicMaterial({ color: 0xffd2c4 });
 
   const root = new THREE.Group();
   const part = (y, openY, openX = 0) => {
@@ -181,7 +184,7 @@ function makeSpeaker() {
   const disc = (r, h) => new THREE.CylinderGeometry(r, r, h, 56);
 
   const cap = part(H / 2, 2.3);
-  add(cap, dome(false), cobalt);
+  add(cap, dome(false), crimson);
   add(cap, disc(R * 0.99, 0.03), black, -0.015);
   add(cap, ring(0.36, 0.014), light, 0.566);
   add(cap, disc(0.2, 0.05), silver, 0.65);
@@ -192,7 +195,7 @@ function makeSpeaker() {
     if (!up) inner.rotation.x = Math.PI;
     d.add(inner);
     add(inner, ring(0.54, 0.055), silver, 0.12);
-    add(inner, new THREE.CylinderGeometry(0.5, 0.2, 0.22, 56, 1, true), new THREE.MeshStandardMaterial({ color: 0x3a4056, metalness: 0.4, roughness: 0.5, side: THREE.DoubleSide }), 0.02);
+    add(inner, new THREE.CylinderGeometry(0.5, 0.2, 0.22, 56, 1, true), new THREE.MeshStandardMaterial({ color: 0x4a3b3b, metalness: 0.4, roughness: 0.5, side: THREE.DoubleSide }), 0.02);
     add(inner, new THREE.SphereGeometry(0.2, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), silver, -0.06);
     add(inner, disc(0.36, 0.16), black, -0.15);
   };
@@ -211,31 +214,71 @@ function makeSpeaker() {
   }
 
   const base = part(-H / 2, -2.3);
-  add(base, dome(true), cobalt);
+  add(base, dome(true), crimson);
   add(base, disc(R * 0.99, 0.03), black, 0.015);
   add(base, ring(R * 1.0, 0.018), silver, -0.05);
 
   const anchors = {
     dial: [cap, new THREE.Vector3(0, 0.45, 0)],
     drivers: [root.children[1], new THREE.Vector3(0, 0.1, 0)],
-    battery: [core, new THREE.Vector3(0, 0, 0)],
+    shell: [root.children.find(p => p.userData.openX > 0), new THREE.Vector3(R, 0, 0)],
+    mirror: [root.children.find(p => p.userData.openX < 0), new THREE.Vector3(-R, 0, 0)],
     base: [base, new THREE.Vector3(0, -0.35, 0)],
   };
   return {
     root, anchors,
-    open(k, spread) {
+    open(k, spread, tallness) {
       for (const p of root.children) {
-        p.position.y = mix(p.userData.y, p.userData.openY, k);
+        p.position.y = mix(p.userData.y, p.userData.openY * tallness, k);
         p.position.x = p.userData.openX * spread * k;
       }
     },
   };
 }
 
+/* The word behind the portrait: six extruded letters that can each stretch. */
+function makeWord() {
+  const group = new THREE.Group();
+  const material = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.25, roughness: 0.42 });
+  material.onBeforeCompile = shader => {
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vSelf;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvSelf = position;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vSelf;')
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        float down = clamp(-vSelf.y, 0.0, 1.0);
+        vec3 paint = mix(vec3(0.74, 0.006, 0.013), vec3(0.012, 0.0004, 0.0008), smoothstep(0.05, 0.95, down));
+        diffuseColor.rgb = paint * (vSelf.z < -0.03 ? 0.42 : 1.0);`);
+  };
+  let pen = 0;
+  const letters = WORD.map(({ advance, path }) => {
+    const outline = new THREE.ShapePath();
+    for (const [type, ...n] of path) {
+      if (type === 'M') outline.moveTo(n[0], n[1]);
+      else if (type === 'L') outline.lineTo(n[0], n[1]);
+      else if (type === 'Q') outline.quadraticCurveTo(...n);
+      else if (type === 'C') outline.bezierCurveTo(...n);
+    }
+    const geometry = new THREE.ExtrudeGeometry(outline.toShapes(), {
+      depth: 0.16, curveSegments: 14, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.006, bevelSegments: 2,
+    });
+    geometry.translate(-advance / 2, -1, -0.172); // hang from the top edge, front face at z = 0
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.userData.x = pen + advance / 2;
+    pen += advance;
+    group.add(mesh);
+    return mesh;
+  });
+  return { group, letters, length: pen };
+}
+
 function start(story) {
   const stage = story.querySelector('.story-stage');
   const canvas = story.querySelector('.story-canvas');
   const panels = [...story.querySelectorAll('.story-panel')];
+  const shade = story.querySelector('.story-shade');
+  const portrait = story.querySelector('.story-portrait');
   const labels = [...story.querySelectorAll('[data-part]')];
   const toggle = story.querySelector('.story-motion');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -257,9 +300,23 @@ function start(story) {
   const crowd = makeCrowd(small);
   const gate = makeGate();
   const speaker = makeSpeaker();
-  const halo = glowSprite(COBALT, 4);
-  const lamp = new THREE.PointLight(COBALT, 14, 7, 1.6);
+  const halo = glowSprite(RED, 4);
+  const lamp = new THREE.PointLight(RED, 14, 7, 1.6);
   scene.add(crowd.mesh, gate.group, speaker.root, halo, lamp);
+
+  // The opening has its own scene and camera: 10 units always span the stage height.
+  const front = new THREE.Scene();
+  front.environment = scene.environment;
+  front.environmentIntensity = 0.3;
+  const word = makeWord();
+  const sweep = new THREE.PointLight(0xff8a70, 15, 0, 1.4);
+  const wash = new THREE.DirectionalLight(0xffffff, 1.5);
+  wash.position.set(-3, 5, 9);
+  front.add(word.group, sweep, wash);
+  const lens = new THREE.PerspectiveCamera(28, 1, 1, 60);
+  const reach = 5 / Math.tan((14 * Math.PI) / 180);
+  let topEdge = 4, tall = 6, wideness = 1, intro = 0;
+  const pull = word.letters.map(() => 0);
 
   let width = 1, height = 1, wide = true, ratio = Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75);
   let shown = -1, clock = 0, last = 0, raf = 0, visible = true, paused = false;
@@ -277,8 +334,33 @@ function start(story) {
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     // Copy sits on the left (or below on phones), so the subject moves off-centre.
-    camera.setViewOffset(width, height, wide ? -width * 0.21 : 0, wide ? 0 : height * 0.2, width, height);
+    camera.setViewOffset(width, height, wide ? -width * 0.21 : 0, wide ? -height * 0.035 : height * 0.2, width, height);
+    lens.aspect = width / height;
+    lens.updateProjectionMatrix();
+    const unit = 10 / height;
+    topEdge = 5 - (document.querySelector('.header').offsetHeight + (wide ? 22 : 26)) * unit;
+    tall = wide ? 6.35 : 4.7;
+    wideness = (10 * lens.aspect * (wide ? 0.95 : 0.93)) / word.length;
     if (still.matches) request();
+  }
+
+  function poseWord(leave) {
+    const box = 10 * lens.aspect;
+    word.letters.forEach((letter, i) => {
+      const x = (letter.userData.x - word.length / 2) * wideness;
+      // Letters near the pointer stretch further.
+      const close = hover * Math.max(0, 1 - Math.abs(mouse.x * box / 2 - x) / (wideness * 0.85));
+      pull[i] = mix(pull[i], close, 0.12);
+      const arrive = ease(clamp(intro * 1.9 - i * 0.14));
+      const go = ease(clamp(leave * 1.7 - Math.abs(i - 2.5) * 0.18));
+      letter.scale.set(wideness, tall * mix(0.06, 1, arrive) * (1 + pull[i] * 0.13 + go * 0.5), 3.4);
+      letter.position.set(x * (1 + go * 0.25), topEdge + go * 13, go * 3);
+      letter.rotation.x = go * -0.5;
+    });
+    sweep.position.set(mouse.x * box * 0.5, 2.5 + mouse.y * 2.5, 3.4);
+    lens.position.set(mouse.x * 1.5, mouse.y * 0.7, reach);
+    lens.lookAt(0, 0, 0);
+    portrait.style.transform = `translate3d(calc(-50% + ${(mouse.x * -12).toFixed(1)}px), ${(leave * 108).toFixed(2)}%, 0) scale(${(1.015 + leave * 0.12).toFixed(3)})`;
   }
 
   function scrolled() {
@@ -286,14 +368,14 @@ function start(story) {
     return clamp(-box.top / Math.max(1, box.height - height));
   }
 
-  function pose(p) {
+  function pose(p, enter) {
     const lift = span(p, 0, 0.24);
     const fall = span(p, 0.2, 0.4);
     const meet = span(p, 0.3, 0.47);
     const leave = span(p, 0.6, 0.72);
     const grow = span(p, 0.6, 0.76);
     const open = span(p, 0.76, 0.86) * (1 - span(p, 0.93, 0.995));
-    const back = wide ? 1 : 1.42;
+    const back = wide ? 1 : mix(1.42, 1.62, open);
 
     crowd.mesh.visible = fall < 1;
     if (crowd.mesh.visible) {
@@ -305,12 +387,13 @@ function start(story) {
       crowd.update(clock, hit, push, fall);
     }
 
-    const y = mix(0.25 + Math.sin(clock * 0.9) * 0.08 + lift * 1.5, 0, fall);
+    crowd.mesh.position.y = (enter - 1) * 7;
+    const y = mix(0.25 + Math.sin(clock * 0.9) * 0.08 + lift * 1.5, 0, fall) + (enter - 1) * 6;
     const size = mix(mix(0.42, 0.5, meet), 1, grow);
     speaker.root.position.set(0, y, 0);
     speaker.root.scale.setScalar(size);
     speaker.root.rotation.set(0.06 * grow, 0.5 + clock * 0.22 * (1 - open * 0.8) + turn, mix(0, 0.16, grow) * (1 - open));
-    speaker.open(open, wide ? 1.35 : 1.0);
+    speaker.open(open, wide ? 1.35 : 0.95, wide ? 1 : 0.76);
 
     halo.position.set(0, y, -0.8);
     halo.scale.setScalar(mix(3.4, 7.5, grow) * (1 - open * 0.25));
@@ -336,8 +419,8 @@ function start(story) {
     return open;
   }
 
-  function overlay(p, open) {
-    const weights = [1 - span(p, 0.2, 0.28), span(p, 0.38, 0.46) * (1 - span(p, 0.6, 0.66)), span(p, 0.72, 0.79)];
+  function overlay(p, open, leave, enter) {
+    const weights = [1 - span(leave, 0, 0.45), span(enter, 0.6, 1) * (1 - span(p, 0.2, 0.28)), span(p, 0.38, 0.46) * (1 - span(p, 0.6, 0.66)), span(p, 0.72, 0.79)];
     panels.forEach((panel, i) => {
       panel.style.opacity = weights[i].toFixed(3);
       panel.classList.toggle('is-on', weights[i] > 0.5);
@@ -348,20 +431,41 @@ function start(story) {
       label.style.opacity = show.toFixed(2);
       if (!show) continue;
       const [group, offset] = speaker.anchors[label.dataset.part];
-      spot.copy(offset);
-      group.localToWorld(spot);
-      spot.project(camera);
+      group.localToWorld(spot.copy(offset)).project(camera);
+      if (label.dataset.part === 'shell') {
+        // The halves swap sides as the speaker turns: label the right-hand one, hide it edge-on.
+        const [twin, edge] = speaker.anchors.mirror;
+        twin.localToWorld(look.copy(edge)).project(camera);
+        const gap = Math.abs(look.x - spot.x);
+        if (look.x > spot.x) spot.copy(look);
+        label.style.opacity = (show * clamp((gap - 0.28) * 8)).toFixed(2);
+      }
       const x = (spot.x * 0.5 + 0.5) * width, y = (0.5 - spot.y * 0.5) * height;
       label.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
     }
   }
 
-  function draw(p) {
-    const open = pose(p);
+  function draw(total) {
+    const leave = span(total, 0.03, OPENING), enter = span(total, 0.08, OPENING + 0.02);
+    const p = clamp((total - OPENING) / (1 - OPENING));
+    const open = pose(p, enter);
     scene.updateMatrixWorld();
     camera.updateMatrixWorld();
-    overlay(p, open);
+    overlay(p, open, leave, enter);
+    renderer.autoClear = true;
+    scene.fog.far = mix(9.5, 27, enter);
+    crowd.mesh.visible = crowd.mesh.visible && enter > 0;
+    speaker.root.visible = halo.visible = enter > 0;
     renderer.render(scene, camera);
+    if (leave < 1) {
+      poseWord(leave);
+      renderer.autoClear = false;
+      renderer.clearDepth();
+      renderer.render(front, lens);
+    }
+    shade.style.opacity = wide ? enter * (1 - span(p, 0.4, 0.5) * 0.6) : 1;
+    toggle.style.visibility = enter > 0.5 ? '' : 'hidden'; // nothing loops during the portrait
+    portrait.style.visibility = leave < 1 ? '' : 'hidden';
   }
 
   function frame(now) {
@@ -370,10 +474,12 @@ function start(story) {
     last = now;
     const target = scrolled();
     if (still.matches) {
-      draw(STILLS[target < 0.33 ? 0 : target < 0.68 ? 1 : 2]);
+      intro = 1;
+      draw(STILLS[target < 0.13 ? 0 : target < 0.4 ? 1 : target < 0.76 ? 2 : 3]);
       return;
     }
     if (!paused) clock += dt;
+    intro = Math.min(1, intro + dt * 0.62);
     shown = shown < 0 ? target : mix(target, shown, Math.exp(-dt * 9));
     mouse.lerp(aim, 1 - Math.exp(-dt * 7));
     hover = mix(hovering ? 1 : 0, hover, Math.exp(-dt * 5));
@@ -435,6 +541,7 @@ function start(story) {
   addEventListener('scroll', request, { passive: true });
   still.addEventListener('change', () => { toggle.hidden = still.matches; request(); });
   canvas.addEventListener('webglcontextlost', () => { visible = false; story.classList.remove('is-live'); });
+  if (scrolled() > 0.05 || still.matches) intro = 1;
   draw(STILLS[0]);
   request();
 }
@@ -442,7 +549,7 @@ function start(story) {
 const story = document.getElementById('story');
 if (story) {
   try { start(story); } catch (error) {
-    // Without WebGL the three panels stay as ordinary stacked sections.
+    // Without WebGL the panels stay as ordinary stacked sections.
     story.classList.remove('is-live');
     console.info('3D story unavailable:', error.message);
   }
