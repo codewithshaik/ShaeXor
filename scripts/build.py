@@ -53,17 +53,31 @@ WORK = (
 )
 
 
-def brand_logo(with_mark=True):
-    mark = '<span class="brand-mark">™</span>' if with_mark else ''
+MARK = (ROOT / "assets/logo.svg").read_text(encoding="utf-8").strip().replace(' role="img" aria-label="SHÆXOR mark"', ' aria-hidden="true"')
+
+
+def brand_logo(live=True):
+    """The mark and the word. `live` marks are drawn in 3D by assets/logo.js over the flat SVG."""
+    attribute = ' data-logo3d="small"' if live else ''
     return f"""<a class="brand" href="index.html" aria-label="SHÆXOR home">
-  <svg class="brand-emblem" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-    <circle class="brand-ring" cx="22" cy="22" r="19" stroke="#ff4a3c" stroke-width="1.5" stroke-dasharray="10 6" opacity="0.72"/>
-    <path class="brand-slash-a" d="M12 12 L32 32" stroke="#f6eee6" stroke-width="3" stroke-linecap="square"/>
-    <path class="brand-slash-b" d="M32 12 L12 32" stroke="#e2121c" stroke-width="3" stroke-linecap="square"/>
-    <rect class="brand-core" x="19" y="19" width="6" height="6" fill="#ff4a3c"/>
-  </svg>
-  <span class="brand-wordmark">SHÆ<span class="brand-x">X</span>OR</span>{mark}
+  <span class="brand-emblem"{attribute}>{MARK}</span>
+  <span class="brand-wordmark" aria-hidden="true">SHÆ<span class="brand-x">X</span>OR</span>
 </a>"""
+
+
+def mark_section():
+    steps = (
+        ("Two ideas cross", "Your category on one bar, your product on the other."),
+        ("What matches cancels", "The part they share disappears. Nobody remembers the same thing twice."),
+        ("What differs stays lit", "The spark in the gap is the one thing only you can say."),
+    )
+    items = "".join(f'<li><button type="button" data-mark-step aria-pressed="false"><strong>{name}</strong><span>{copy}</span></button></li>' for name, copy in steps)
+    return f"""<section class="band mark-band" aria-labelledby="mark-title"><div class="shell mark-layout">
+  <div class="mark-stage" data-logo3d="large">{MARK}</div>
+  <div class="mark-copy"><h2 id="mark-title">The mark<br>is the idea.</h2>
+  <p>⊕ is the sign for XOR. Turn it 45 degrees and its cross becomes the X in SHÆXOR.</p>
+  <ol>{items}</ol><button class="mark-play" type="button" data-mark-play hidden>Play it through</button></div>
+</div></section>"""
 
 
 def typo_poster(project):
@@ -166,9 +180,11 @@ def write(name, title, desc, current, body, scripts=()):
 <meta property="og:title" content="{e(full_title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta name="theme-color" content="#050404">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/main.css">
 <script src="assets/main.js" defer></script>
-<script src="assets/fx.js" defer></script>{extra}
+<script src="assets/fx.js" defer></script>
+<script src="assets/logo.js" defer></script>{extra}
 </head>
 <body id="top">
 <canvas id="kinetic-metal-canvas" aria-hidden="true"></canvas>
@@ -264,6 +280,7 @@ write("studio.html", "Studio and approach", "Meet SHÆXOR, an independent strate
   <blockquote data-text-fade-scroll>“Match the crowd and you cancel out.”</blockquote>
   <div data-reveal><h2>Why SHÆXOR?</h2><p data-text-fade-scroll>XOR, or exclusive or, is true when two inputs differ. It’s an idea about distinction that shows up in how we approach positioning, identity and creative work.</p><a class="link" href="services.html">Explore our capabilities</a></div>
 </section>
+{mark_section()}
 <section class="band studio-band" data-misprint-bg><div class="shell block">
   <div class="section-heading"><div><p class="eyebrow">Approach</p><h2>How we work.</h2></div></div>
   <ol class="process-grid">{''.join(f'<li data-reveal><h3>{name}</h3><p data-text-fade-scroll>{copy}</p></li>' for name, copy in PROCESS)}</ol>

@@ -1,5 +1,5 @@
 // Extracts the SHÆXOR letter outlines from the display font into src/word.json.
-// Run with `npm run build:word` after changing the font or the word.
+// Run with `npm run build:word --prefix src` after changing the font or the word.
 import { readFile, writeFile } from 'node:fs/promises';
 import opentype from 'opentype.js';
 
