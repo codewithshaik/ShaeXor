@@ -26,17 +26,31 @@ document.addEventListener('pointerdown', event => {
 mobile.addEventListener('change', () => setMenu(false));
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-if ('IntersectionObserver' in window && !reduced.matches) {
-  const reveal = new IntersectionObserver(changes => {
-    for (const entry of changes) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('revealed');
-        reveal.unobserve(entry.target);
-      }
-    }
-  }, { threshold: 0.04 });
-  document.querySelectorAll('[data-reveal]').forEach(node => reveal.observe(node));
-  document.documentElement.classList.add('fx');
+
+// Films play only while they are on screen, and stay on their poster with reduced motion.
+for (const video of document.querySelectorAll('[data-film]')) {
+  const toggle = video.parentElement.querySelector('.film-toggle');
+  let stopped = reduced.matches, seen = false;
+  const sync = () => {
+    if (seen && !stopped) video.play().catch(() => { stopped = true; label(); });
+    else video.pause();
+  };
+  const label = () => { toggle.textContent = stopped ? 'Play' : 'Pause'; };
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => { stopped = !stopped; label(); sync(); });
+  reduced.addEventListener('change', () => { stopped = reduced.matches; label(); sync(); });
+  new IntersectionObserver(entries => { seen = entries.at(-1).isIntersecting; sync(); }, { rootMargin: '80px' }).observe(video);
+  label();
+}
+
+const rail = document.querySelector('.rail');
+if (rail) {
+  const buttons = document.querySelector('.rail-buttons');
+  buttons.hidden = false;
+  buttons.addEventListener('click', event => {
+    const step = Number(event.target.dataset.rail);
+    if (step) rail.scrollBy({ left: step * rail.firstElementChild.offsetWidth * 1.05, behavior: reduced.matches ? 'auto' : 'smooth' });
+  });
 }
 
 const filters = document.querySelector('.filters');
@@ -70,17 +84,4 @@ if (brief) {
     document.getElementById('brief-status').textContent = 'Review the draft in your email app and send it when you’re ready.';
     window.location.href = 'mailto:' + brief.dataset.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
   });
-}
-
-const artwork = document.querySelector('.hero-art');
-if (artwork && matchMedia('(any-hover: hover) and (pointer: fine)').matches && !reduced.matches) {
-  artwork.addEventListener('pointermove', event => {
-    const shape = artwork.getBoundingClientRect();
-    const x = (event.clientX - shape.left) / shape.width - .5;
-    const y = (event.clientY - shape.top) / shape.height - .5;
-    artwork.style.setProperty('--liquid-x', (x * -15) + 'px');
-    artwork.style.setProperty('--liquid-y', (y * -12) + 'px');
-    artwork.classList.add('in-motion');
-  });
-  artwork.addEventListener('pointerleave', () => artwork.classList.remove('in-motion'));
 }

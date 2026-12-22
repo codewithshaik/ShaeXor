@@ -53,123 +53,73 @@ WORK = (
 )
 
 
-MARK = (ROOT / "assets/logo.svg").read_text(encoding="utf-8").strip().replace(' role="img" aria-label="SHÆXOR mark"', ' aria-hidden="true"')
+SCENES = {  # one image per service on the home page
+    "Brand strategy": ("hero.webp", "A folded ribbon of polished steel"),
+    "Visual identity": ("scene-cards.webp", "A stack of black business cards with SHÆXOR in white foil"),
+    "Motion design": ("scene-parts.webp", "A black speaker lifted apart into its parts"),
+    "Campaigns": ("scene-billboard.webp", "A lit SHÆXOR billboard in a dark concrete hall"),
+    "Digital product & web": ("scene-phone.webp", "A black phone showing SHÆXOR, Make something matter"),
+    "Film & content": ("somewhere-else.webp", "A mirrored wall beside an empty desert road"),
+    "Experience design": ("after-hours.webp", "Light beams crossing a vaulted hall"),
+}
+SHORT = {
+    "Brand strategy": "A clear reason to exist.", "Visual identity": "A system people recognize.",
+    "Motion design": "How the brand moves.", "Campaigns": "One idea, everywhere it needs to be.",
+    "Digital product & web": "Sites and apps that feel considered.", "Film & content": "From first concept to final cut.",
+    "Experience design": "Brands you can walk into.",
+}
+CLIPPER = '<a href="https://autoaiclipper.com/" target="_blank" rel="noopener">AutoAIClipper</a>'
+PORTFOLIO = '<a class="link" href="https://mrshaik.shaexor.store/" target="_blank" rel="noopener">Portfolio</a>'
 
 
-def brand_logo(live=True):
-    """The mark and the word. `live` marks are drawn in 3D by assets/logo.js over the flat SVG."""
-    attribute = ' data-logo3d="small"' if live else ''
-    return f"""<a class="brand" href="index.html" aria-label="SHÆXOR home">
-  <span class="brand-emblem"{attribute}>{MARK}</span>
-  <span class="brand-wordmark" aria-hidden="true">SHÆ<span class="brand-x">X</span>OR</span>
-</a>"""
+def brand_logo():
+    return '<a class="brand" href="index.html">SHÆXOR</a>'
 
 
-def mark_section():
-    steps = (
-        ("Two ideas cross", "Your category on one bar, your product on the other."),
-        ("What matches cancels", "The part they share disappears. Nobody remembers the same thing twice."),
-        ("What differs stays lit", "The spark in the gap is the one thing only you can say."),
-    )
-    items = "".join(f'<li><button type="button" data-mark-step aria-pressed="false"><strong>{name}</strong><span>{copy}</span></button></li>' for name, copy in steps)
-    return f"""<section class="band mark-band" aria-labelledby="mark-title"><div class="shell mark-layout">
-  <div class="mark-stage" data-logo3d="large">{MARK}</div>
-  <div class="mark-copy"><h2 id="mark-title">The mark<br>is the idea.</h2>
-  <p>⊕ is the sign for XOR. Turn it 45 degrees and its cross becomes the X in SHÆXOR.</p>
-  <ol>{items}</ol><button class="mark-play" type="button" data-mark-play hidden>Play it through</button></div>
-</div></section>"""
+def art(project, lazy=True):
+    return f'<img src="assets/{project["slug"]}.webp" width="722" height="540" alt=""{" loading=" + chr(34) + "lazy" + chr(34) if lazy else ""}>'
 
 
-def typo_poster(project):
-    line_html = "<br>".join(project["lines"])
-    return f"""<div class="typo-poster" aria-label="{e(project['title'])} typographic study">
-  <img class="typo-art" src="assets/{project['slug']}.webp" width="722" height="540" alt="" loading="lazy">
-  <div class="typo-meta"><span>CONCEPT // {project['num']}</span><strong>{project['kind']}</strong></div>
-  <div class="typo-poster-bg" aria-hidden="true">{project['num']}</div>
-  <div class="typo-poster-title">{line_html}</div>
-  <div class="typo-poster-foot"><span>{e(project['detail'])}</span><span>SHÆXOR SYSTEM</span></div>
-</div>"""
+def film(name, width, height, label):
+    """A silent loop. main.js plays it only while it is on screen."""
+    return f"""<div class="film film--{name}">
+      <video data-film poster="assets/film-{name}.webp" width="{width}" height="{height}" muted loop playsinline preload="none" aria-label="{label}"><source src="assets/film-{name}.mp4" type="video/mp4"></video>
+      <button class="film-toggle" type="button" hidden>Pause</button>
+    </div>"""
 
 
-def story():
-    """Opening of the home page. src/scene.js turns the panels into one 3D scroll story."""
-    return """<section class="story" id="story" aria-label="SHÆXOR in motion">
-  <div class="story-stage">
-    <canvas class="story-canvas" aria-hidden="true"></canvas>
-    <div class="story-word" aria-hidden="true"><span>SHÆXOR</span></div>
-    <img class="story-portrait" src="assets/shaik-subhani.webp" width="1000" height="897" alt="Portrait of Shaik Subhani in a black shirt and blazer, wearing glasses" fetchpriority="high">
-    <div class="story-shade" aria-hidden="true"></div>
-    <div class="story-panel story-panel--intro is-on">
-      <div class="intro-name">
-        <p class="hello">Hello, I’m</p>
-        <h1>Shaik<br>Subhani</h1>
-        <p class="roles">Founder of ShaeXor<br>and <a href="https://autoaiclipper.com/" target="_blank" rel="noopener">AutoAIClipper</a></p>
-        <a class="link portfolio" href="https://mrshaik.shaexor.store/" target="_blank" rel="noopener">See my portfolio</a>
-      </div>
-      <div class="intro-side">
-        <p class="place"><span class="spark" aria-hidden="true"></span>Hyderabad, India</p>
-        <p>Strategy, identity, motion and digital experiences for brands with a point of view.</p>
-        <div class="actions"><a class="button light" href="work.html">Explore the work</a><a class="link" href="contact.html">Start a project</a></div>
-      </div>
-    </div>
-    <div class="story-panel">
-      <h2>Make<br>something<br><span class="aurora-text">matter.</span></h2>
-      <p>Most products move in step with everyone else. We find the one move that breaks yours out of the crowd.</p>
-    </div>
-    <div class="story-panel">
-      <h2>Match the<br>crowd and you<br><span class="aurora-text">cancel out.</span></h2>
-      <p>Two shapes meet. Where they match, they disappear. Where they differ, they light up. That is XOR, and it is how we look for what only your product can say.</p>
-    </div>
-    <div class="story-panel">
-      <h2>We make<br>people look<br><span class="aurora-text">closer.</span></h2>
-      <p>NULL is a concept speaker we invented to show product motion. Scroll to take it apart. Drag to turn it.</p>
-      <div class="actions"><a class="button light" href="contact.html">Start a project</a></div>
-    </div>
-    <div class="story-labels" aria-hidden="true">
-      <span data-part="dial">Touch dial</span><span data-part="drivers">Twin drivers</span><span data-part="shell">Woven shell</span><span data-part="base">Weighted base</span>
-    </div>
-    <button class="story-motion" type="button" hidden>Pause motion</button>
+def hero():
+    return f"""<section class="hero" aria-labelledby="hero-title">
+  {film("word", 1504, 528, "The name SHÆXOR in glossy black lettering as light passes across it")}
+  <img class="hero-portrait" src="assets/shaik-subhani.webp" width="1000" height="897" alt="Shaik Subhani, founder of ShaeXor" fetchpriority="high">
+  <div class="shell hero-copy">
+    <p class="founder"><strong>Shaik Subhani</strong><span>Founder, ShaeXor and {CLIPPER}</span>{PORTFOLIO}</p>
+    <div class="hero-lead"><h1 id="hero-title">Make something matter.</h1>
+    <p>Strategy, identity, motion and digital for brands with a point of view.</p>
+    <a class="button" href="contact.html">Start a project</a></div>
   </div>
 </section>"""
 
 
-def process_band():
-    steps = "".join(f"<li><h3>{name}</h3><p>{copy}</p></li>" for name, copy in PROCESS)
-    return f"""<section class="band process-band"><div class="shell process-layout">
-  <div class="process-main"><h2>Work process</h2><ol class="process-line">{steps}</ol></div>
-  <aside class="quote-panel">
-    <blockquote>Match the crowd and you cancel out.</blockquote>
-    <p class="signature">Shaik</p>
-    <a class="link" href="studio.html">Why SHÆXOR?</a>
-  </aside>
-</div></section>"""
-
-
-def globe_section():
-    return """<section class="band globe-band" id="global-network" aria-label="Global network">
-  <div class="shell globe-grid" data-reveal>
-    <div class="globe-copy">
-      <p class="eyebrow" data-glitch-text>Global footprint</p>
-      <h2>Connected across <span class="aurora-text">time zones.</span></h2>
-      <p data-text-fade-scroll>Independent strategy, kinetic systems, film and interactive WebGL built with teams across seven creative hubs.</p>
-      <div class="globe-hubs">
-        <span>New York</span><span>London</span><span>Berlin</span><span>Dubai</span><span>Bengaluru</span><span>Tokyo</span><span>São Paulo</span>
-      </div>
-    </div>
-    <div class="globe-stage">
-      <canvas id="connection-globe-canvas" aria-label="Interactive 3D global connection globe"></canvas>
-      <div id="globe-tooltip" class="globe-tooltip" hidden></div>
-    </div>
-  </div>
+def service_rail():
+    cards = "".join(f"""<li><a href="services.html"><img src="assets/{SCENES[name][0]}" alt="{SCENES[name][1]}" width="800" height="1000" loading="lazy"><h3>{e(name)}</h3><p>{SHORT[name]}</p></a></li>""" for name, _ in SERVICES)
+    return f"""<section class="section rail-section" aria-labelledby="services-title">
+  <div class="shell section-heading"><h2 id="services-title">What we make</h2>
+  <div class="rail-buttons" hidden><button type="button" data-rail="-1" aria-label="Previous services">Back</button><button type="button" data-rail="1" aria-label="More services">Next</button></div></div>
+  <ul class="rail" tabindex="0" aria-label="Services">{cards}</ul>
 </section>"""
 
 
-def write(name, title, desc, current, body, scripts=()):
+def process():
+    return f"""<section class="section shell" aria-labelledby="process-title"><h2 id="process-title">How we work</h2>
+  <ol class="process">{"".join(f"<li><h3>{name}</h3><p>{copy}</p></li>" for name, copy in PROCESS)}</ol></section>"""
+
+
+def write(name, title, desc, current, body):
     links = ''.join(
         f'<a href="{url}"{(" aria-current=" + chr(34) + "page" + chr(34)) if url == current else ""}>{label}</a>'
         for url, label in NAV
     )
-    extra = "".join(f'\n<script src="{src}" defer></script>' for src in scripts)
     full_title = f"{title} | SHÆXOR"
     page = f"""<!doctype html>
 <html lang="en">
@@ -180,27 +130,25 @@ def write(name, title, desc, current, body, scripts=()):
 <meta name="description" content="{e(desc)}">
 <meta property="og:title" content="{e(full_title)}">
 <meta property="og:description" content="{e(desc)}">
-<meta name="theme-color" content="#050404">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/ShaexorTall.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/main.css">
 <script src="assets/main.js" defer></script>
-<script src="assets/fx.js" defer></script>
-<script src="assets/logo.js" defer></script>{extra}
 </head>
 <body id="top">
-<canvas id="kinetic-metal-canvas" aria-hidden="true"></canvas>
 <a class="skip" href="#content">Skip to content</a>
 <header class="header"><div class="shell header-inner">
-  {brand_logo(True)}
+  {brand_logo()}
   <button class="menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
   <nav id="navigation" aria-label="Main navigation">{links}</nav>
 </div></header>
-<main id="content">{body}{globe_section()}</main>
+<main id="content">{body}</main>
 <footer class="footer"><div class="shell footer-inner">
-  {brand_logo(False)}
-  <p>Independent creative agency.</p>
-  <a href="mailto:{EMAIL}">{EMAIL}</a>
-  <a href="#top">Back to top</a>
+  {brand_logo()}
+  <p>Independent creative agency<br>Hyderabad, India</p>
+  <a class="link" href="mailto:{EMAIL}">{EMAIL}</a>
+  <a class="link" href="#top">Back to top</a>
 </div></footer>
 </body>
 </html>
@@ -209,95 +157,88 @@ def write(name, title, desc, current, body, scripts=()):
 
 
 def card(project):
-    slug = project["slug"]
-    return f"""<article class="work-card" data-category="{project['kind']}" data-reveal>
-<a href="{slug}.html">
-  <div class="work-image" data-water-hover>{typo_poster(project)}</div>
-  <div class="work-label"><div><p class="eyebrow">Concept · {project['kind']}</p><h3>{project['title']}</h3></div><span class="project-link">View concept</span></div>
-</a></article>"""
+    return f"""<article class="work-card" data-category="{project['kind']}"><a href="{project['slug']}.html">
+  {art(project)}<div class="work-label"><h3>{project['title']}</h3><p>{project['kind']} concept</p></div></a></article>"""
 
 
-def callout(text="Make something matter."):
-    return f"""<section class="band invite" data-gradient-bars><div class="shell" data-reveal>
-    <p class="eyebrow" data-glitch-text>New business and collaborations</p>
-    <h2>{text}</h2><a class="button light" href="contact.html">Start a project</a>
-    </div></section>"""
+def callout(text="Tell us what you’re building."):
+    return f"""<section class="closing" aria-labelledby="closing-title">
+  <div class="closing-scene"><img src="assets/scene-hall.webp" width="1920" height="1080" alt="A lit SHÆXOR billboard in a dark concrete hall" loading="lazy"></div>
+  <div class="shell"><h2 id="closing-title">{text}</h2><a class="button" href="contact.html">Start a project</a></div>
+</section>"""
 
 
-def intro(label, heading, text):
-    return f"""<section class="shell page-intro">
-    <p class="eyebrow" data-glitch-text>{label}</p><h1>{heading}</h1><p class="intro-copy" data-text-fade-scroll>{text}</p>
-    </section>"""
+def intro(heading, text):
+    return f"""<section class="shell page-intro"><h1>{heading}</h1><p class="intro-copy">{text}</p></section>"""
+
+
+def rows(items):
+    return "".join(f'<div class="row"><h2>{e(heading)}</h2><p>{copy}</p></div>' for heading, copy in items)
 
 
 write("index.html", "Independent creative agency", "SHÆXOR builds brand strategy, identity, motion, campaigns and digital experiences for teams with a point of view.", "index.html", f"""
-{story()}
-<div class="discipline-line"><div class="shell"><span>Strategy</span><span>Identity</span><span>Motion</span><span>Campaigns</span><span>Digital</span></div></div>
-<section class="shell block">
-  <div class="section-heading" data-reveal><div><p class="eyebrow" data-glitch-text>Concept work</p><h2>Selected <span class="aurora-text">projects</span></h2></div><a class="link" href="work.html">All work</a></div>
+{hero()}
+<section class="shell statement"><p><span>Most products move in step with everyone else.</span> We find the one move that sets yours apart.</p></section>
+<section class="shell section" aria-labelledby="work-title">
+  <div class="section-heading"><h2 id="work-title">Selected work</h2><a class="link" href="work.html">All work</a></div>
   <div class="work-grid">{''.join(card(item) for item in WORK)}</div>
 </section>
-{process_band()}
-<section class="band studio-band" data-misprint-bg><div class="shell studio-feature" data-reveal>
-  <div><p class="eyebrow" data-glitch-text>The studio</p><h2>A point of view<br>changes the work.</h2></div>
-  <div><p data-text-fade-scroll>SHÆXOR brings strategy, design, film and technology to the same table. We work from the first positioning question through the smallest detail of a launch.</p><a class="link" href="studio.html">Meet the studio</a></div>
+<section class="product" aria-labelledby="product-title"><div class="shell product-inner">
+  {film("speaker", 720, 900, "A black speaker lifts apart into five parts and closes again")}
+  <div><h2 id="product-title">Show what’s inside.</h2><p>One short 3D film can explain a product faster than a page of text. This is NULL, a concept speaker we designed to show how we do it.</p><a class="link" href="services.html">See our services</a></div>
 </div></section>
-{callout("Give your next idea a shape.")}
-""", scripts=("assets/scene.js",))
+{service_rail()}
+{process()}
+{callout()}
+""")
 write("work.html", "Selected work", "Explore SHÆXOR's independent identity, digital and campaign concepts, with creative direction and design studies.", "work.html", f"""
-{intro("Work", "Worlds with<br><span class='aurora-text'>a point of view.</span>", "Four independent concept studies in identity, digital experiences and campaigns.")}
+{intro("Selected work", "Four independent concept studies in identity, digital experiences and campaigns.")}
 <section class="shell work-list" aria-label="Creative concepts">
   <div class="filters" aria-label="Filter concepts" role="group" hidden>
     {''.join(f'<button type="button" data-filter="{name}" aria-pressed="{str(name == "All").lower()}">{name}</button>' for name in ("All", "Identity", "Digital", "Campaign"))}
   </div><p id="work-status" class="sr-only" aria-live="polite"></p>
   <div class="work-grid">{''.join(card(item) for item in WORK)}</div>
-</section>{callout("Put your brief in motion.")}
+</section>{callout()}
 """)
 for index, item in enumerate(WORK):
     next_item = WORK[(index + 1) % len(WORK)]
     write(f"{item['slug']}.html", item["title"], item["summary"], "work.html", f"""
-    {intro('Independent concept · ' + item['detail'], item['title'], item['summary'])}
-    <div class="shell case-art" data-water-hover>{typo_poster(item)}</div>
-    <section class="shell block case-text" aria-label="Case study details">
-    {''.join(f'<div class="editorial-row" data-reveal><h2 data-glitch-text>{heading}</h2><p data-text-fade-scroll>{item[key]}</p></div>' for heading, key in (("The brief", "brief"), ("Creative direction", "direction"), ("The system", "system")))}
-    <div class="case-links"><a class="link" href="work.html">All work</a><a class="button light" href="{next_item['slug']}.html">Next concept · {next_item['title']}</a></div>
+    {intro(item['title'], item['summary'])}
+    <div class="shell case-art">{art(item, lazy=False)}</div>
+    <section class="shell section" aria-label="Case study details">
+    {rows((("The brief", item["brief"]), ("Creative direction", item["direction"]), ("The system", item["system"])))}
+    <div class="case-links"><a class="link" href="work.html">All work</a><a class="button" href="{next_item['slug']}.html">Next: {next_item['title']}</a></div>
     </section>{callout()}
     """)
 
 write("services.html", "Services and investment", "Explore SHÆXOR's brand strategy, identity, motion, campaign, web and production services, with indicative engagement starting points.", "services.html", f"""
-{intro("Services", "The work<br><span class='aurora-text'>we make.</span>", "From a positioning question to a launch across channels, we scope the team and the work around what your project needs.")}
-<section class="shell service-list" aria-label="Capabilities">
-{''.join(f'<article class="editorial-row" data-reveal><h2 data-glitch-text>{name}</h2><p data-text-fade-scroll>{copy}</p></article>' for name, copy in SERVICES)}
-</section>
-<section class="band studio-band" id="investment" data-misprint-bg><div class="shell block">
-  <div class="section-heading" data-reveal><div><p class="eyebrow">Investment</p><h2>Starting points.</h2></div></div>
-  <p class="intro-copy" data-text-fade-scroll>Indicative starting points in USD. We quote the final engagement after reviewing the brief.</p>
-  <div class="price-grid">{''.join(f'<article data-reveal><h3>{name}</h3><strong>{price}</strong><p>{copy}</p></article>' for name, price, copy in PRICES)}</div>
-</div></section>{callout("Tell us what you’re building.")}
+{intro("What we make", "From a positioning question to a launch across channels, we scope the team and the work around what your project needs.")}
+<section class="shell" aria-label="Capabilities">{rows(SERVICES)}</section>
+<section class="shell section" id="investment" aria-labelledby="investment-title"><h2 id="investment-title">Starting points</h2>
+  <p class="intro-copy">Indicative prices in USD. We quote the final engagement after reviewing the brief.</p>
+  <div class="prices">{''.join(f'<article><h3>{name}</h3><strong>{price}</strong><p>{copy}</p></article>' for name, price, copy in PRICES)}</div>
+</section>{callout()}
 """)
 write("studio.html", "Studio and approach", "Meet SHÆXOR, an independent strategy, design and creative practice, and explore the process from discovery to launch.", "studio.html", f"""
-{intro("Studio", "An independent<br><span class='aurora-text'>point of view.</span>", "SHÆXOR is an independent creative agency building brands, films and digital worlds with a clear point of view. We work with teams worldwide.")}
-<section class="shell studio-story">
-  <blockquote data-text-fade-scroll>“Match the crowd and you cancel out.”</blockquote>
-  <div data-reveal><h2>Why SHÆXOR?</h2><p data-text-fade-scroll>XOR, or exclusive or, is true when two inputs differ. It’s an idea about distinction that shows up in how we approach positioning, identity and creative work.</p><a class="link" href="services.html">Explore our capabilities</a></div>
+{intro("An independent point of view", "SHÆXOR is a creative agency building brands, films and digital worlds. We bring strategy, design, film and technology to the same table.")}
+<section class="shell person" aria-labelledby="founder-title">
+  <img src="assets/shaik-subhani.webp" width="1000" height="897" alt="Shaik Subhani in a black shirt and blazer, wearing glasses">
+  <div><h2 id="founder-title">Shaik Subhani</h2><p>Founder of ShaeXor and {CLIPPER}.<br>Based in Hyderabad, India.</p>{PORTFOLIO}</div>
 </section>
-{mark_section()}
-<section class="band studio-band" data-misprint-bg><div class="shell block">
-  <div class="section-heading"><div><p class="eyebrow">Approach</p><h2>How we work.</h2></div></div>
-  <ol class="process-grid">{''.join(f'<li data-reveal><h3>{name}</h3><p data-text-fade-scroll>{copy}</p></li>' for name, copy in PROCESS)}</ol>
-</div></section>{callout()}
+<section class="shell statement"><p><span>XOR is true only when two things differ.</span> Match the crowd and you cancel out.</p></section>
+{process()}{callout()}
 """)
 write("contact.html", "Start a project", "Contact SHÆXOR about brand strategy, identity, motion, campaigns and digital projects.", "contact.html", f"""
-{intro("Contact", "Bring us<br><span class='aurora-text'>a good brief.</span>", "Tell us what you’re working on, what needs to change, and what a good outcome would look like.")}
+{intro("Start a project", "Tell us what you’re working on, what needs to change, and what a good outcome would look like.")}
 <section class="shell contact-layout" aria-label="Project inquiry">
- <aside><h2>Email the studio</h2><a class="link email" href="mailto:{EMAIL}">{EMAIL}</a><p data-text-fade-scroll>New business, creative collaborations and projects worldwide.</p><a class="link" href="services.html#investment">View engagement starting points</a></aside>
+ <aside><h2>Email the studio</h2><a class="link email" href="mailto:{EMAIL}">{EMAIL}</a><p>New business, creative collaborations and projects worldwide.</p><a class="link" href="services.html#investment">See starting prices</a></aside>
  <form id="brief" class="brief" data-email="{EMAIL}" hidden>
    <div class="fields"><label>Your name<input required name="name" autocomplete="name"></label>
    <label>Email address<input required name="email" type="email" autocomplete="email"></label></div>
    <div class="fields"><label>What do you need?<select name="service" required><option value="">Choose a service</option>{''.join(f'<option>{e(name)}</option>' for name, _ in SERVICES)}<option>Something else</option></select></label>
-   <label>Budget in USD <span>(optional)</span><select name="budget"><option value="">Select a range</option><option>Under $125K</option><option>$125K–$225K</option><option>$225K–$350K</option><option>$350K+</option></select></label></div>
+   <label>Budget in USD (optional)<select name="budget"><option value="">Select a range</option><option>Under $125K</option><option>$125K–$225K</option><option>$225K–$350K</option><option>$350K+</option></select></label></div>
    <label>About your project<textarea name="details" required rows="5" maxlength="1200"></textarea></label>
-   <button class="button light" type="submit">Open email draft</button>
+   <button class="button" type="submit">Open email draft</button>
    <p id="brief-status" aria-live="polite">Your email app opens with the brief filled in.</p>
  </form>
 </section>
