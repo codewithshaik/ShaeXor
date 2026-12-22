@@ -53,22 +53,37 @@ WORK = (
 )
 
 
-def brand_logo(with_mark=True):
-    mark = '<span class="brand-mark">™</span>' if with_mark else ''
+MARK = (ROOT / "assets/logo.svg").read_text(encoding="utf-8").strip().replace(' role="img" aria-label="SHÆXOR mark"', ' aria-hidden="true"')
+
+
+def brand_logo(live=True):
+    """The mark and the word. `live` marks are drawn in 3D by assets/logo.js over the flat SVG."""
+    attribute = ' data-logo3d="small"' if live else ''
     return f"""<a class="brand" href="index.html" aria-label="SHÆXOR home">
-  <svg class="brand-emblem" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-    <circle class="brand-ring" cx="22" cy="22" r="19" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="10 6" opacity="0.72"/>
-    <path class="brand-slash-a" d="M12 12 L32 32" stroke="#f3f5f8" stroke-width="3" stroke-linecap="square"/>
-    <path class="brand-slash-b" d="M32 12 L12 32" stroke="#4f6bff" stroke-width="3" stroke-linecap="square"/>
-    <rect class="brand-core" x="19" y="19" width="6" height="6" fill="#38bdf8"/>
-  </svg>
-  <span class="brand-wordmark">SHÆ<span class="brand-x">X</span>OR</span>{mark}
+  <span class="brand-emblem"{attribute}>{MARK}</span>
+  <span class="brand-wordmark" aria-hidden="true">SHÆ<span class="brand-x">X</span>OR</span>
 </a>"""
+
+
+def mark_section():
+    steps = (
+        ("Two ideas cross", "Your category on one bar, your product on the other."),
+        ("What matches cancels", "The part they share disappears. Nobody remembers the same thing twice."),
+        ("What differs stays lit", "The spark in the gap is the one thing only you can say."),
+    )
+    items = "".join(f'<li><button type="button" data-mark-step aria-pressed="false"><strong>{name}</strong><span>{copy}</span></button></li>' for name, copy in steps)
+    return f"""<section class="band mark-band" aria-labelledby="mark-title"><div class="shell mark-layout">
+  <div class="mark-stage" data-logo3d="large">{MARK}</div>
+  <div class="mark-copy"><h2 id="mark-title">The mark<br>is the idea.</h2>
+  <p>⊕ is the sign for XOR. Turn it 45 degrees and its cross becomes the X in SHÆXOR.</p>
+  <ol>{items}</ol><button class="mark-play" type="button" data-mark-play hidden>Play it through</button></div>
+</div></section>"""
 
 
 def typo_poster(project):
     line_html = "<br>".join(project["lines"])
     return f"""<div class="typo-poster" aria-label="{e(project['title'])} typographic study">
+  <img class="typo-art" src="assets/{project['slug']}.webp" width="722" height="540" alt="" loading="lazy">
   <div class="typo-meta"><span>CONCEPT // {project['num']}</span><strong>{project['kind']}</strong></div>
   <div class="typo-poster-bg" aria-hidden="true">{project['num']}</div>
   <div class="typo-poster-title">{line_html}</div>
@@ -76,18 +91,57 @@ def typo_poster(project):
 </div>"""
 
 
-def hero_typo_stage():
-    return """<div class="typo-stage" aria-label="SHÆXOR kinetic typographic showcase">
-  <div class="typo-meta"><span>SYSTEM // INDEX</span><strong>2026 EDITION</strong></div>
-  <div class="typo-hero-stack">
-    <div class="typo-stretch-line"><span>SHÆXOR</span><small>01</small></div>
-    <div class="typo-stretch-line"><span class="ghost">STRATEGY</span><small>02</small></div>
-    <div class="typo-stretch-line"><span>IDENTITY</span><small>03</small></div>
-    <div class="typo-stretch-line"><span class="ghost">MOTION</span><small>04</small></div>
-    <div class="typo-stretch-line"><span>DIGITAL</span><small>05</small></div>
+def story():
+    """Opening of the home page. src/scene.js turns the panels into one 3D scroll story."""
+    return """<section class="story" id="story" aria-label="SHÆXOR in motion">
+  <div class="story-stage">
+    <canvas class="story-canvas" aria-hidden="true"></canvas>
+    <div class="story-word" aria-hidden="true"><span>SHÆXOR</span></div>
+    <img class="story-portrait" src="assets/shaik-subhani.webp" width="1000" height="897" alt="Portrait of Shaik Subhani in a black shirt and blazer, wearing glasses" fetchpriority="high">
+    <div class="story-shade" aria-hidden="true"></div>
+    <div class="story-panel story-panel--intro is-on">
+      <div class="intro-name">
+        <p class="hello">Hello, I’m</p>
+        <h1>Shaik<br>Subhani</h1>
+        <p class="roles">Software engineer<br>Visual creator</p>
+      </div>
+      <div class="intro-side">
+        <p class="place"><span class="spark" aria-hidden="true"></span>Hyderabad, India</p>
+        <p>Strategy, identity, motion and digital experiences for brands with a point of view.</p>
+        <div class="actions"><a class="button light" href="work.html">Explore the work</a><a class="link" href="contact.html">Start a project</a></div>
+      </div>
+    </div>
+    <div class="story-panel">
+      <h2>Make<br>something<br><span class="aurora-text">matter.</span></h2>
+      <p>Most products move in step with everyone else. We find the one move that breaks yours out of the crowd.</p>
+    </div>
+    <div class="story-panel">
+      <h2>Match the<br>crowd and you<br><span class="aurora-text">cancel out.</span></h2>
+      <p>Two shapes meet. Where they match, they disappear. Where they differ, they light up. That is XOR, and it is how we look for what only your product can say.</p>
+    </div>
+    <div class="story-panel">
+      <h2>We make<br>people look<br><span class="aurora-text">closer.</span></h2>
+      <p>NULL is a concept speaker we invented to show product motion. Scroll to take it apart. Drag to turn it.</p>
+      <div class="actions"><a class="button light" href="contact.html">Start a project</a></div>
+    </div>
+    <div class="story-labels" aria-hidden="true">
+      <span data-part="dial">Touch dial</span><span data-part="drivers">Twin drivers</span><span data-part="shell">Woven shell</span><span data-part="base">Weighted base</span>
+    </div>
+    <button class="story-motion" type="button" hidden>Pause motion</button>
   </div>
-  <div class="typo-poster-foot"><span>INDEPENDENT PRACTICE</span><span>7 GLOBAL HUBS</span></div>
-</div>"""
+</section>"""
+
+
+def process_band():
+    steps = "".join(f"<li><h3>{name}</h3><p>{copy}</p></li>" for name, copy in PROCESS)
+    return f"""<section class="band process-band"><div class="shell process-layout">
+  <div class="process-main"><h2>Work process</h2><ol class="process-line">{steps}</ol></div>
+  <aside class="quote-panel">
+    <blockquote>Match the crowd and you cancel out.</blockquote>
+    <p class="signature">Shaik</p>
+    <a class="link" href="studio.html">Why SHÆXOR?</a>
+  </aside>
+</div></section>"""
 
 
 def globe_section():
@@ -109,11 +163,12 @@ def globe_section():
 </section>"""
 
 
-def write(name, title, desc, current, body):
+def write(name, title, desc, current, body, scripts=()):
     links = ''.join(
         f'<a href="{url}"{(" aria-current=" + chr(34) + "page" + chr(34)) if url == current else ""}>{label}</a>'
         for url, label in NAV
     )
+    extra = "".join(f'\n<script src="{src}" defer></script>' for src in scripts)
     full_title = f"{title} | SHÆXOR"
     page = f"""<!doctype html>
 <html lang="en">
@@ -124,10 +179,12 @@ def write(name, title, desc, current, body):
 <meta name="description" content="{e(desc)}">
 <meta property="og:title" content="{e(full_title)}">
 <meta property="og:description" content="{e(desc)}">
-<meta name="theme-color" content="#06070a">
+<meta name="theme-color" content="#050404">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/main.css">
 <script src="assets/main.js" defer></script>
 <script src="assets/fx.js" defer></script>
+<script src="assets/logo.js" defer></script>{extra}
 </head>
 <body id="top">
 <canvas id="kinetic-metal-canvas" aria-hidden="true"></canvas>
@@ -173,24 +230,19 @@ def intro(label, heading, text):
 
 
 write("index.html", "Independent creative agency", "SHÆXOR builds brand strategy, identity, motion, campaigns and digital experiences for teams with a point of view.", "index.html", f"""
-<section class="shell hero">
-  <div class="hero-copy"><p class="eyebrow" data-glitch-text><span class="signal"></span> Independent creative agency</p>
-  <h1>MAKE<br>SOMETHING<br><span class="aurora-text">MATTER.</span></h1>
-  <p data-text-fade-scroll>Strategy, identity, motion and digital experiences for brands with a point of view.</p>
-  <div class="actions"><a class="button light" href="work.html">Explore the work</a><a class="link" href="contact.html">Start a project</a></div></div>
-  <div class="hero-art" data-water-hover>{hero_typo_stage()}</div>
-</section>
+{story()}
 <div class="discipline-line"><div class="shell"><span>Strategy</span><span>Identity</span><span>Motion</span><span>Campaigns</span><span>Digital</span></div></div>
 <section class="shell block">
-  <div class="section-heading" data-reveal><div><p class="eyebrow" data-glitch-text>Concept work</p><h2>Ideas in <span class="aurora-text">motion.</span></h2></div><a class="link" href="work.html">All work</a></div>
-  <div class="work-grid">{''.join(card(item) for item in WORK[:2])}</div>
+  <div class="section-heading" data-reveal><div><p class="eyebrow" data-glitch-text>Concept work</p><h2>Selected <span class="aurora-text">projects</span></h2></div><a class="link" href="work.html">All work</a></div>
+  <div class="work-grid">{''.join(card(item) for item in WORK)}</div>
 </section>
+{process_band()}
 <section class="band studio-band" data-misprint-bg><div class="shell studio-feature" data-reveal>
   <div><p class="eyebrow" data-glitch-text>The studio</p><h2>A point of view<br>changes the work.</h2></div>
   <div><p data-text-fade-scroll>SHÆXOR brings strategy, design, film and technology to the same table. We work from the first positioning question through the smallest detail of a launch.</p><a class="link" href="studio.html">Meet the studio</a></div>
 </div></section>
 {callout("Give your next idea a shape.")}
-""")
+""", scripts=("assets/scene.js",))
 write("work.html", "Selected work", "Explore SHÆXOR's independent identity, digital and campaign concepts, with creative direction and design studies.", "work.html", f"""
 {intro("Work", "Worlds with<br><span class='aurora-text'>a point of view.</span>", "Four independent concept studies in identity, digital experiences and campaigns.")}
 <section class="shell work-list" aria-label="Creative concepts">
@@ -228,6 +280,7 @@ write("studio.html", "Studio and approach", "Meet SHÆXOR, an independent strate
   <blockquote data-text-fade-scroll>“Match the crowd and you cancel out.”</blockquote>
   <div data-reveal><h2>Why SHÆXOR?</h2><p data-text-fade-scroll>XOR, or exclusive or, is true when two inputs differ. It’s an idea about distinction that shows up in how we approach positioning, identity and creative work.</p><a class="link" href="services.html">Explore our capabilities</a></div>
 </section>
+{mark_section()}
 <section class="band studio-band" data-misprint-bg><div class="shell block">
   <div class="section-heading"><div><p class="eyebrow">Approach</p><h2>How we work.</h2></div></div>
   <ol class="process-grid">{''.join(f'<li data-reveal><h3>{name}</h3><p data-text-fade-scroll>{copy}</p></li>' for name, copy in PROCESS)}</ol>
