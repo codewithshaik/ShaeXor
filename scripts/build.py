@@ -4,7 +4,7 @@ from html import escape as e
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-EMAIL = "hello@shaik.studio"
+EMAIL = "admin@shaexor.store"
 NAV = (
     ("index.html", "Home"), ("work.html", "Work"), ("services.html", "Services"),
     ("studio.html", "Studio"), ("contact.html", "Contact"),
