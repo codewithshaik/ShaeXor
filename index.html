@@ -23,8 +23,6 @@
       <span class="brand-wordmark">SHÆXOR<span class="brand-dot">.</span></span>
     </a>
 
-    <span class="header-url">SHÆXOR STUDIO — STUDIO.SHAEXOR.STORE</span>
-
     <nav class="main-nav" aria-label="Primary Navigation">
       <a href="#hero" class="nav-link active" data-nav="hero">Home</a>
       <a href="#universe" class="nav-link" data-nav="universe">Identity</a>
@@ -32,11 +30,25 @@
       <a href="#results" class="nav-link" data-nav="results">Services</a>
       <a href="#studio" class="nav-link" data-nav="studio">Studio</a>
       <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
-      <button class="nav-cta-icon" id="openInquiryQuick" aria-label="Start a project" title="Start a project">
-        <span></span><span></span><span></span>
-      </button>
+      <span class="nav-marker" id="navMarker" aria-hidden="true"></span>
     </nav>
+
+    <button class="nav-start" id="openInquiryQuick">Start a project</button>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
   </header>
+
+  <!-- Full-screen phone menu -->
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <nav aria-label="Phone navigation">
+      <a href="#hero">Home</a>
+      <a href="#universe">Identity</a>
+      <a href="#work">Work</a>
+      <a href="#results">Services</a>
+      <a href="#studio">Studio</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="mobile-menu-mail" href="mailto:admin@shaexor.store">admin@shaexor.store</a>
+  </div>
 
   <main>
     <!-- 1. HERO SECTION (Vermilion Red + Edge-Blurred SHÆXOR + Inverted Portrait Overlap) -->
@@ -203,6 +215,22 @@
             <button class="pill-outline-btn" id="exploreProjectsBtn">EXPLORE OUR WORK</button>
           </div>
         </div>
+
+        <!-- Socioaddict film -->
+        <article class="socio" id="socioaddict">
+          <div class="socio-media">
+            <video id="socioFilm" muted loop playsinline preload="none" poster="/images/socioaddict-poster.webp" aria-label="Socioaddict film: 16 AI agents in 9 rooms research, create and check your posts, then you approve">
+              <source src="/video/socioaddict.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="socio-meta">
+            <h3 class="socio-title">SOCIOADDICT</h3>
+            <div>
+              <p class="socio-desc">A fully automated AI agency. Sixteen agents research, create and check your content. Nothing is posted until you give the final yes.</p>
+              <button class="socio-toggle" id="socioToggle">Play film</button>
+            </div>
+          </div>
+        </article>
 
         <div class="work-grid" id="workGrid">
           <!-- Card 1 -->
