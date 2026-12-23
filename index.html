@@ -1,14 +1,567 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ShaeXor</title>
-<link rel="icon" href="data:,">
-<style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:12px;text-align:center;font:18px/1.5 system-ui,sans-serif;color:#000;background:#fff}h1{margin:0;font-size:32px}a{color:inherit}</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHÆXOR — Creative Production &amp; Brand Architecture</title>
+  <meta name="description" content="SHÆXOR is an independent creative agency crafting bold brand identities, photography, digital experiences, and motion systems." />
+  <link rel="stylesheet" href="/fonts/fonts.css" />
+  <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-<h1>ShaeXor</h1>
-<a href="mailto:admin@shaexor.store">admin@shaexor.store</a>
+  <!-- Subtle Analog Grain Overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <!-- Razor-thin Scroll Progress Rail -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="top">
+    <a href="#hero" class="brand-lockup" aria-label="SHÆXOR STUDIO Home">
+      <svg class="brand-star" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <path d="M52 10H68V42L44 18L32 30L50 48H12V64H50L32 82L44 94L68 70V92H52" fill="currentColor"/>
+      </svg>
+      <span class="brand-wordmark">SHÆXOR<span class="brand-dot">.</span></span>
+    </a>
+
+    <span class="header-url">SHÆXOR STUDIO — STUDIO.SHAEXOR.STORE</span>
+
+    <nav class="main-nav" aria-label="Primary Navigation">
+      <a href="#hero" class="nav-link active" data-nav="hero">Home</a>
+      <a href="#universe" class="nav-link" data-nav="universe">Identity</a>
+      <a href="#work" class="nav-link" data-nav="work">Work</a>
+      <a href="#results" class="nav-link" data-nav="results">Services</a>
+      <a href="#studio" class="nav-link" data-nav="studio">Studio</a>
+      <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
+      <button class="nav-cta-icon" id="openInquiryQuick" aria-label="Start a project" title="Start a project">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION (Vermilion Red + Edge-Blurred SHÆXOR + Inverted Portrait Overlap) -->
+    <section id="hero" class="hero-section">
+      <div class="hero-backdrop-grid" aria-hidden="true"></div>
+
+      <!-- Massive Giant Display Typography -->
+      <div class="hero-title-stage" aria-label="SHÆXOR">
+        <h1 class="hero-giant-word" aria-hidden="true">
+          <span class="char-blur-outer">S</span><span class="char-blur-mid">H</span><span class="char-crisp">Æ</span><span class="char-crisp">X</span><span class="char-blur-mid">O</span><span class="char-blur-outer">R</span>
+        </h1>
+
+        <!-- Centered Dark Portrait Frame with Inverted White Text Overlap -->
+        <div class="hero-portrait-frame">
+          <img src="/images/brand-subway.webp" alt="SHÆXOR STUDIO. Spatial Billboard" class="hero-portrait-img" />
+          <div class="hero-portrait-vignette"></div>
+          <!-- Clipped White Inverted Wordmark inside Portrait -->
+          <div class="hero-inverted-word" aria-hidden="true">
+            <span class="char-blur-outer">S</span><span class="char-blur-mid">H</span><span class="char-crisp">Æ</span><span class="char-crisp">X</span><span class="char-blur-mid">O</span><span class="char-blur-outer">R</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editorial Corner Metadata (Image 1 & 8 inspired) -->
+      <div class="hero-meta-row">
+        <div class="hero-meta-col">
+          <p class="mono-label">[01 / CREATIVE PRODUCTION STUDIO]</p>
+          <p class="hero-manifesto">
+            We engineer bold brand identities, spatial campaigns, and digital experiences that refuse to blend in. Built for founders and cultural leaders.
+          </p>
+        </div>
+
+        <div class="hero-meta-col hero-meta-right">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span class="mono-label">SHÆXORING — Q1 BOOKING OPEN</span>
+          </div>
+          <a href="#work" class="scroll-trigger">
+            <span>SCROLL TO EXPLORE</span>
+            <span class="arrow-down">↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- KINETIC STUDIO MARQUEE -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span>SHÆXOR STUDIO.</span><span class="marquee-dot">✦</span>
+        <span>BRAND ARCHITECTURE</span><span class="marquee-dot">✦</span>
+        <span>SPATIAL &amp; OOH</span><span class="marquee-dot">✦</span>
+        <span>DIGITAL SYSTEMS</span><span class="marquee-dot">✦</span>
+        <span>WORK MATTERS.</span><span class="marquee-dot">✦</span>
+        <span>EST. 2026 / HYD</span><span class="marquee-dot">✦</span>
+        <span>SHÆXOR STUDIO.</span><span class="marquee-dot">✦</span>
+        <span>BRAND ARCHITECTURE</span><span class="marquee-dot">✦</span>
+        <span>SPATIAL &amp; OOH</span><span class="marquee-dot">✦</span>
+        <span>DIGITAL SYSTEMS</span><span class="marquee-dot">✦</span>
+        <span>WORK MATTERS.</span><span class="marquee-dot">✦</span>
+        <span>EST. 2026 / HYD</span><span class="marquee-dot">✦</span>
+      </div>
+    </div>
+
+    <!-- 1.5 BRAND UNIVERSE BENTO SHOWCASE (Rebranded SHÆXOR STUDIO. Identity) -->
+    <section id="universe" class="universe-section">
+      <div class="section-container">
+        <div class="universe-header">
+          <div>
+            <span class="mono-label text-red">[02 / BRAND UNIVERSE]</span>
+            <h2 class="universe-title">SHÆXOR STUDIO<span class="text-red">.</span> IDENTITY SYSTEM</h2>
+          </div>
+          <span class="mono-label universe-sub">OUT-OF-HOME • DIGITAL • SPATIAL • PRINT</span>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Tile 1: Subway OOH Billboard (Real Rebranded Asset) -->
+          <div class="bento-card bento-subway">
+            <img src="/images/brand-subway.webp" alt="SHÆXOR STUDIO. Subway Digital Billboard" class="bento-img-clean" />
+            <span class="bento-caption mono-label">SPATIAL &amp; OOH // 01</span>
+          </div>
+
+          <!-- Tile 2: Stacked Business Cards (Pure CSS/SVG) -->
+          <div class="bento-card bento-cards">
+            <div class="cards-iso-stage">
+              <div class="iso-card iso-card-top">
+                <div class="mini-lockup">
+                  <svg class="mini-star" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                    <path d="M52 10H68V42L44 18L32 30L50 48H12V64H50L32 82L44 94L68 70V92H52" fill="currentColor"/>
+                  </svg>
+                  <span>SHÆXOR<br />STUDIO.</span>
+                </div>
+              </div>
+              <div class="iso-card iso-card-bottom">
+                <span class="iso-name">SHÆXOR</span>
+                <span class="iso-role">Creative Direction</span>
+                <span class="iso-contact">admin@shaexor.store</span>
+              </div>
+            </div>
+            <span class="bento-caption mono-label">PRINT &amp; TACTILE</span>
+          </div>
+
+          <!-- Tile 3: 2K Minimalist Vermilion Centerpiece Lockup -->
+          <div class="bento-card bento-lockup bento-lockup-photo">
+            <img src="/images/brand-lockup.webp" alt="SHÆXOR STUDIO. Vermilion Logo Poster" class="bento-img-clean" />
+            <span class="bento-caption mono-label">IDENTITY LOCKUP // 2K</span>
+          </div>
+
+          <!-- Tile 4: Studio Motion Editorial Card -->
+          <div class="bento-card bento-visor">
+            <img src="/images/studio-motion.webp" alt="SHÆXOR STUDIO. Motion Direction" class="bento-img-clean" />
+            <span class="bento-caption mono-label">MOTION DIRECTION</span>
+          </div>
+
+          <!-- Tile 5: Isometric Laptop Mockup (Real Rebranded Asset) -->
+          <div class="bento-card bento-laptop">
+            <img src="/images/brand-laptop.webp" alt="SHÆXOR STUDIO. Isometric Laptop Mockup" class="bento-img-clean" />
+            <span class="bento-caption mono-label">DIGITAL SYSTEMS // 02</span>
+          </div>
+
+          <!-- Tile 6: Geometric Mark Construction Grid (Crisp Vector SVG) -->
+          <div class="bento-card bento-grid-mark">
+            <svg class="mark-construction-svg" viewBox="0 0 400 400" fill="none" aria-label="SHÆXOR Geometric Mark Construction">
+              <line x1="200" y1="0" x2="200" y2="400" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+              <line x1="0" y1="200" x2="400" y2="200" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+              <line x1="0" y1="0" x2="400" y2="400" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+              <line x1="400" y1="0" x2="0" y2="400" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+              <circle cx="200" cy="200" r="95" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+              <circle cx="200" cy="200" r="145" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <g transform="translate(100, 100) scale(2)">
+                <path d="M52 10H68V42L44 18L32 30L50 48H12V64H50L32 82L44 94L68 70V92H52" fill="#E62E14"/>
+              </g>
+            </svg>
+            <span class="bento-caption mono-label">MARK ARCHITECTURE // 45° GRID</span>
+          </div>
+
+          <!-- Full-Width 2K Complete Brand Universe Showcase -->
+          <div class="bento-card bento-full-showcase">
+            <img src="/images/brand-bento.webp" alt="SHÆXOR STUDIO. Complete Brand Identity Board" class="bento-img-clean" />
+            <span class="bento-caption mono-label">FULL IDENTITY BOARD // 2K</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. WORK THAT SPEAKS (Crisp White Editorial Showcase) -->
+    <section id="work" class="work-section">
+      <div class="section-container">
+        <div class="work-header">
+          <h2 class="work-title">
+            <span>WORK</span>
+            <span class="inline-thumb" aria-hidden="true">
+              <img src="/images/brand-lockup.webp" alt="" />
+            </span>
+            <span>THAT SPEAKS</span>
+          </h2>
+
+          <div class="work-header-actions">
+            <div class="filter-pills" role="tablist" aria-label="Filter work">
+              <button class="filter-pill active" data-filter="all">ALL</button>
+              <button class="filter-pill" data-filter="branding">BRANDING</button>
+              <button class="filter-pill" data-filter="strategy">STRATEGY</button>
+              <button class="filter-pill" data-filter="digital">DIGITAL</button>
+            </div>
+            <button class="pill-outline-btn" id="exploreProjectsBtn">EXPLORE OUR WORK</button>
+          </div>
+        </div>
+
+        <div class="work-grid" id="workGrid">
+          <!-- Card 1 -->
+          <article class="work-card" data-category="branding" data-project="photography" tabindex="0">
+            <div class="work-card-media">
+              <img src="/images/work-vinyl.webp" alt="Red vinyl record on a black turntable" loading="lazy" />
+              <div class="work-card-overlay">
+                <span class="mono-label">VIEW DETAILS ↗</span>
+              </div>
+            </div>
+            <div class="work-card-meta">
+              <div>
+                <h3 class="work-card-title">PHOTOGRAPHY</h3>
+                <p class="work-card-client">Branding</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="work-card" data-category="strategy" data-project="social" tabindex="0">
+            <div class="work-card-media">
+              <img src="/images/work-corridor.webp" alt="Figure walking past a red-lit doorway" loading="lazy" />
+              <div class="work-card-overlay">
+                <span class="mono-label">VIEW DETAILS ↗</span>
+              </div>
+            </div>
+            <div class="work-card-meta">
+              <div>
+                <h3 class="work-card-title">SOCIAL MEDIA STRATEGY</h3>
+                <p class="work-card-client">Strategy</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="work-card" data-category="digital" data-project="spatial" tabindex="0">
+            <div class="work-card-media work-card-poster-red">
+              <img src="/images/brand-subway.webp" alt="SHÆXOR STUDIO billboard in red light" loading="lazy" />
+              <div class="poster-badge">SPATIAL / 03</div>
+              <div class="work-card-overlay">
+                <span class="mono-label">VIEW DETAILS ↗</span>
+              </div>
+            </div>
+            <div class="work-card-meta">
+              <div>
+                <h3 class="work-card-title">SPATIAL BRANDING</h3>
+                <p class="work-card-client">Digital</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="work-card" data-category="branding" data-project="motion" tabindex="0">
+            <div class="work-card-media work-card-poster-mono">
+              <div class="mono-ring-art" aria-hidden="true">
+                <div class="chrome-ring"></div>
+                <span class="mono-ring-caption">MOTION // 04</span>
+              </div>
+              <div class="work-card-overlay">
+                <span class="mono-label">VIEW DETAILS ↗</span>
+              </div>
+            </div>
+            <div class="work-card-meta">
+              <div>
+                <h3 class="work-card-title">IDENTITY &amp; MOTION</h3>
+                <p class="work-card-client">Branding</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DRIVEN BY RESULTS (Light Gray + Half-Inverted Split-Tone Giant Metrics) -->
+    <section id="results" class="results-section">
+      <div class="section-container">
+        <div class="results-header">
+          <div class="results-headline-top">
+            <h2 class="results-driven">DRIVEN BY</h2>
+            <a href="#studio" class="see-more-link">
+              <span class="text-red">↓</span> <span>SEE MORE</span>
+            </a>
+          </div>
+          <div class="results-headline-bottom">
+            <h2 class="results-word">RESULTS</h2>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-item">
+            <div class="split-number split-number-text">FROM<br />CONCEPT</div>
+            <h3 class="metric-title">TO EXECUTION.<br />ONE STUDIO.</h3>
+            <p class="metric-desc">WE BRING VISIONS TO LIFE.</p>
+          </div>
+
+          <div class="metric-item">
+            <div class="split-number split-number-text">JUST<br />STARTED</div>
+            <h3 class="metric-title">DOESN'T MATTER.<br />WORK MATTERS.</h3>
+            <p class="metric-desc">NO LEGACY BAGGAGE — JUST PURE CREATIVE FORCE AND EXECUTION.</p>
+          </div>
+
+          <div class="metric-item">
+            <div class="split-number split-number-text">EVOLVE<br />&amp; GROW</div>
+            <h3 class="metric-title">BUILT FOR<br />AMBITIOUS BRANDS.</h3>
+            <p class="metric-desc">STRATEGY, DESIGN AND TECHNOLOGY WORKING TOGETHER.</p>
+          </div>
+        </div>
+
+        <!-- Capabilities Strip -->
+        <div class="services-strip">
+          <div class="service-pill">01 / BRAND ARCHITECTURE</div>
+          <div class="service-pill">02 / ART DIRECTION &amp; PHOTOGRAPHY</div>
+          <div class="service-pill">03 / DIGITAL &amp; INTERACTIVE WEB</div>
+          <div class="service-pill">04 / MOTION &amp; 3D SYSTEMS</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. STUDIO POSTER & TAPE STRIPS + DESIGN SYSTEM SPECIMEN -->
+    <section id="studio" class="studio-section">
+      <div class="studio-split">
+        <!-- Left: Motion-Blur Monochrome + Tilted Red/Black Address Tape Strips -->
+        <div class="studio-tape-panel">
+          <div class="studio-motion-bg" id="studioMotionBg"></div>
+          <div class="tape-stack" aria-label="Studio details">
+            <div class="tape-strip tape-red" style="--rot: -3deg;">
+              <svg class="tape-globe" viewBox="0 0 48 32" fill="none" aria-hidden="true">
+                <ellipse cx="24" cy="16" rx="20" ry="13" stroke="currentColor" stroke-width="2.5"/>
+                <ellipse cx="24" cy="16" rx="9" ry="13" stroke="currentColor" stroke-width="2.5"/>
+                <line x1="4" y1="16" x2="44" y2="16" stroke="currentColor" stroke-width="2.5"/>
+              </svg>
+              <svg class="tape-star" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <path d="M16 2V30M2 16H30M6 6L26 26M26 6L6 26" stroke="currentColor" stroke-width="3.5"/>
+              </svg>
+              <div class="tape-text">
+                CREATIVE PRODUCTION<br />STUDIO<br />EST. 2026 / HYD<br />STUDIO.SHAEXOR.STORE
+              </div>
+            </div>
+
+            <div class="tape-strip tape-black" style="--rot: 5deg;">
+              <svg class="tape-globe" viewBox="0 0 48 32" fill="none" aria-hidden="true">
+                <ellipse cx="24" cy="16" rx="20" ry="13" stroke="currentColor" stroke-width="2.5"/>
+                <ellipse cx="24" cy="16" rx="9" ry="13" stroke="currentColor" stroke-width="2.5"/>
+                <line x1="4" y1="16" x2="44" y2="16" stroke="currentColor" stroke-width="2.5"/>
+              </svg>
+              <svg class="tape-star" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <path d="M16 2V30M2 16H30M6 6L26 26M26 6L6 26" stroke="currentColor" stroke-width="3.5"/>
+              </svg>
+              <div class="tape-text">
+                ART DIRECTION<br />DIGITAL SYSTEMS<br />START A PROJECT<br />ADMIN@SHAEXOR.STORE
+              </div>
+            </div>
+
+            <div class="tape-strip tape-black" style="--rot: -2deg;">
+              <svg class="tape-globe" viewBox="0 0 48 32" fill="none" aria-hidden="true">
+                <ellipse cx="24" cy="16" rx="20" ry="13" stroke="currentColor" stroke-width="2.5"/>
+                <ellipse cx="24" cy="16" rx="9" ry="13" stroke="currentColor" stroke-width="2.5"/>
+                <line x1="4" y1="16" x2="44" y2="16" stroke="currentColor" stroke-width="2.5"/>
+              </svg>
+              <svg class="tape-star" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <path d="M16 2V30M2 16H30M6 6L26 26M26 6L6 26" stroke="currentColor" stroke-width="3.5"/>
+              </svg>
+              <div class="tape-text">
+                BRAND ARCHITECTURE<br />EDITORIAL SYSTEMS<br />SPATIAL &amp; MOTION<br />STUDIO.SHAEXOR.STORE
+              </div>
+            </div>
+
+            <div class="tape-strip tape-red" style="--rot: 2deg;">
+              <svg class="tape-globe" viewBox="0 0 48 32" fill="none" aria-hidden="true">
+                <ellipse cx="24" cy="16" rx="20" ry="13" stroke="currentColor" stroke-width="2.5"/>
+                <ellipse cx="24" cy="16" rx="9" ry="13" stroke="currentColor" stroke-width="2.5"/>
+                <line x1="4" y1="16" x2="44" y2="16" stroke="currentColor" stroke-width="2.5"/>
+              </svg>
+              <svg class="tape-star" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <path d="M16 2V30M2 16H30M6 6L26 26M26 6L6 26" stroke="currentColor" stroke-width="3.5"/>
+              </svg>
+              <div class="tape-text">
+                CREATIVE PRODUCTION<br />STUDIO<br />EST. 2026 / HYD<br />STUDIO.SHAEXOR.STORE
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Vermilion Poster with Inverted Wordmark + Chrome Ring -->
+        <div class="studio-poster-panel">
+          <div class="poster-top-word">SHÆXOR</div>
+          <div class="poster-black-box">
+            <div class="poster-inverted-top" aria-hidden="true">SHÆXOR</div>
+            <div class="chrome-ring chrome-ring-lg"></div>
+          </div>
+          <p class="poster-tagline">
+            BREAKING THROUGH<br />
+            BARRIERS.<br />
+            YOUR BRAND, UNLEASHED.
+          </p>
+          <div class="poster-bottom-word">STUDIO</div>
+        </div>
+      </div>
+
+      <!-- Typography & Identity System Strip (Image 3 inspired) -->
+      <div class="typography-specimen">
+        <div class="section-container">
+          <div class="specimen-top">
+            <span class="mono-label">[TYPOGRAPHY &amp; SYSTEM]</span>
+            <div class="token-swatches">
+              <span class="swatch" style="--c: #E62E14;" title="Vermilion #E62E14">#E62E14</span>
+              <span class="swatch" style="--c: #0A0A0A;" title="Obsidian #0A0A0A">#0A0A0A</span>
+              <span class="swatch" style="--c: #E2E2E2; color: #0A0A0A;" title="Studio Gray #E2E2E2">#E2E2E2</span>
+              <span class="swatch" style="--c: #FFFFFF; color: #0A0A0A;" title="Pure White #FFFFFF">#FFFFFF</span>
+            </div>
+          </div>
+
+          <div class="specimen-row">
+            <div class="specimen-display">BENZIN / SYNE</div>
+            <div class="specimen-meta">
+              <span>380 &nbsp; 60 &nbsp; 40 &nbsp; 24</span>
+              <span class="specimen-line"></span>
+              <span>BOLD &nbsp; MEDIUM &nbsp; REGULAR</span>
+            </div>
+          </div>
+
+          <div class="specimen-row specimen-row-bottom">
+            <div class="specimen-body-font">ONEST</div>
+            <div class="specimen-rationale">
+              <p><strong class="text-red">Geometric Display</strong> was chosen for its bold architectural character, bringing confidence, energy, and a strong editorial presence to headlines.</p>
+              <p><strong class="text-red">Onest</strong> complements it with clean, highly readable letterforms, ensuring clarity and balance across body text while maintaining a modern, minimal aesthetic.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ATMOSPHERIC CRIMSON CTA BANNER (Image 10) -->
+    <section id="contact" class="cta-banner">
+      <div class="cta-banner-bg">
+        <img src="/images/work-corridor.webp" alt="" aria-hidden="true" />
+      </div>
+      <div class="cta-banner-overlay"></div>
+
+      <div class="section-container cta-banner-inner">
+        <div class="cta-top-bar">
+          <span class="cta-brand-mini">SHÆXOR</span>
+          <div class="cta-pillars">
+            <span>STRATEGY</span>
+            <span>CREATIVITY</span>
+            <span>TECHNOLOGY</span>
+          </div>
+        </div>
+
+        <div class="cta-main-row">
+          <div class="cta-left">
+            <h2 class="cta-headline">GREAT WORK<br />DOESN'T HAPPEN<br />BY ACCIDENT</h2>
+            <p class="cta-sub">
+              By combining strategy, creativity, technology, and flawless execution, we help ambitious brands stand out in a crowded digital world.
+            </p>
+          </div>
+
+          <div class="cta-right">
+            <p class="cta-manifesto">
+              WE BELIEVE EVERY BRAND DESERVES THOUGHTFUL STRATEGY, EXCEPTIONAL DESIGN, AND FLAWLESS EXECUTION. THAT'S WHAT WE CREATE EVERY DAY.
+            </p>
+            <button class="pill-white-btn" id="startProjectBtn">START YOUR PROJECT</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. DEEP BLACK FOOTER WITH GIANT EDGE-TO-EDGE SHÆXOR WORDMARK -->
+  <footer class="site-footer">
+    <div class="section-container">
+      <div class="footer-grid">
+        <div class="footer-col-brand">
+          <div class="brand-lockup">
+            <svg class="brand-star" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M22 4H30V18.5L19.5 8L14 13.5L22 21.5H6V28.5H22L14 36.5L19.5 42L30 31.5V40H22" fill="currentColor" transform="scale(0.88) translate(2, -1)"/>
+            </svg>
+            <span class="brand-wordmark">SHÆXOR</span>
+          </div>
+          <p class="footer-tagline">Creative Production Studio</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>STUDIO</h4>
+          <a href="#work">Work</a>
+          <a href="#results">Services</a>
+          <a href="#studio">About</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>CONTACTS</h4>
+          <a href="mailto:admin@shaexor.store">admin@shaexor.store</a>
+        </div>
+
+        <div class="footer-col footer-newsletter">
+          <h4>STAY INSPIRED</h4>
+          <form id="newsletterForm" class="newsletter-form">
+            <input type="email" placeholder="your@email.com" required aria-label="Email address" />
+            <button type="submit" aria-label="Subscribe">→</button>
+          </form>
+          <span class="newsletter-feedback" id="newsletterFeedback"></span>
+        </div>
+      </div>
+
+      <div class="footer-bottom-meta">
+        <span>©SHÆXOR, INC. ALL RIGHTS RESERVED.</span>
+      </div>
+    </div>
+
+    <div class="footer-giant-wordmark" aria-hidden="true">SHÆXOR</div>
+  </footer>
+
+  <!-- CASE STUDY MODAL -->
+  <div class="modal-backdrop" id="projectModal" hidden>
+    <div class="modal-card modal-case-study" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeProjectModal" aria-label="Close modal">✕</button>
+      <div class="modal-media">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <div class="modal-body">
+        <span class="mono-label text-red" id="modalCategory"></span>
+        <h3 id="modalTitle" class="modal-heading"></h3>
+        <p id="modalClient" class="modal-client"></p>
+        <p id="modalDesc" class="modal-desc"></p>
+        <div class="modal-deliverables" id="modalDeliverables"></div>
+        <button class="pill-white-btn modal-cta" id="modalStartSimilar">BUILD SOMETHING LIKE THIS →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- START PROJECT INQUIRY MODAL -->
+  <div class="modal-backdrop" id="inquiryModal" hidden>
+    <div class="modal-card modal-inquiry" role="dialog" aria-modal="true" aria-labelledby="inquiryTitle">
+      <button class="modal-close" id="closeInquiryModal" aria-label="Close inquiry modal">✕</button>
+      <span class="mono-label text-red">[NEW BRIEF — SHÆXOR STUDIO]</span>
+      <h3 id="inquiryTitle" class="modal-heading">START YOUR PROJECT</h3>
+      <p class="modal-desc">Tell us what you're building. Our creative directors respond within 24 hours.</p>
+      <form id="inquiryForm" class="inquiry-form">
+        <div class="form-row">
+          <label>YOUR NAME<input type="text" name="name" placeholder="Alex Vance" required /></label>
+          <label>WORK EMAIL<input type="email" name="email" placeholder="alex@brand.com" required /></label>
+        </div>
+        <label>SCOPE
+          <select name="scope">
+            <option>Brand Architecture &amp; Identity</option>
+            <option>Digital Experience &amp; Web</option>
+            <option>Art Direction &amp; Photography</option>
+            <option>Motion &amp; 3D Campaign</option>
+          </select>
+        </label>
+        <label>PROJECT BRIEF
+          <textarea name="brief" rows="3" placeholder="Goals, timeline, and aesthetic direction..." required></textarea>
+        </label>
+        <button type="submit" class="pill-white-btn">TRANSMIT BRIEF →</button>
+        <p class="form-status" id="inquiryStatus"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js" type="module"></script>
 </body>
 </html>
