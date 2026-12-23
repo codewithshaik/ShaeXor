@@ -11,6 +11,10 @@
     {
       "pattern": "shaexor.store",
       "custom_domain": true
+    },
+    {
+      "pattern": "studio.shaexor.store",
+      "custom_domain": true
     }
   ],
   "workers_dev": true
