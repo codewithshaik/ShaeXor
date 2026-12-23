@@ -10,8 +10,5 @@ if (!pages.some(page => page.name === 'index.html')) throw Error('No homepage fo
 
 await rm(output, { recursive: true, force: true });
 await mkdir(output);
-await Promise.all([
-  ...pages.map(page => cp(join(root, page.name), join(output, page.name))),
-  cp(join(root, 'assets'), join(output, 'assets'), { recursive: true }),
-]);
-console.log('Prepared ' + pages.length + ' pages and assets for Cloudflare.');
+await Promise.all(pages.map(page => cp(join(root, page.name), join(output, page.name))));
+console.log('Prepared ' + pages.length + ' page(s) for Cloudflare.');
