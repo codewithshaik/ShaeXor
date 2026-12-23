@@ -2146,34 +2146,6 @@ section[id] {
   min-width: 0;
 }
 @media (max-width: 640px) {
-  .site-header {
-    flex-wrap: wrap;
-    row-gap: 6px;
-    padding: 10px 14px 8px;
-  }
-  .main-nav {
-    display: contents;
-  }
-  .nav-cta-icon {
-    order: 1;
-  }
-  .nav-link {
-    order: 2;
-    padding: 5px clamp(4px, 1.6vw, 8px);
-    font-size: clamp(0.66rem, 3vw, 0.74rem);
-  }
-  .site-header::after {
-    content: "";
-    order: 1;
-    flex-basis: 100%;
-    height: 0;
-  }
-  .hero-section {
-    padding-top: 104px;
-  }
-  [id] {
-    scroll-margin-top: 76px;
-  }
   .modal-body,
   .modal-inquiry {
     padding: 28px 20px;
@@ -2181,4 +2153,196 @@ section[id] {
   .modal-heading {
     font-size: 1.45rem;
   }
+}
+
+/* =========================
+   MENU BAR
+========================= */
+.site-header,
+.site-header.scrolled {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  height: 64px;
+  padding: 0 clamp(16px, 3vw, 40px);
+  background: var(--black);
+  color: var(--white);
+  border-bottom: 0;
+  backdrop-filter: none;
+}
+.site-header .brand-lockup {
+  justify-self: start;
+}
+.main-nav {
+  position: relative;
+  height: 100%;
+  gap: 0;
+}
+.main-nav .nav-link,
+.site-header.scrolled .nav-link {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 clamp(10px, 1.4vw, 20px);
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.72);
+  background: none;
+}
+.main-nav .nav-link.active,
+.main-nav .nav-link:hover,
+.site-header.scrolled .nav-link.active,
+.site-header.scrolled .nav-link:hover {
+  color: var(--white);
+  background: none;
+}
+.nav-marker {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100px;
+  height: 5px;
+  background: var(--red);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-start {
+  justify-self: end;
+  background: var(--white);
+  color: var(--black);
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 10px 18px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.nav-start:hover {
+  background: var(--red);
+}
+.menu-toggle {
+  display: none;
+  justify-self: end;
+  color: var(--white);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 12px 0 12px 16px;
+}
+.site-header :focus-visible,
+.mobile-menu :focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+}
+.mobile-menu {
+  position: fixed;
+  inset: 64px 0 0;
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 16px 28px;
+  background: var(--red);
+  color: var(--black);
+  overflow-y: auto;
+  animation: menuOpen 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mobile-menu[hidden] {
+  display: none;
+}
+.mobile-menu nav a {
+  display: block;
+  font-family: var(--font-condensed);
+  font-size: min(19vw, 11.5vh);
+  line-height: 1.12;
+  text-transform: uppercase;
+}
+.mobile-menu nav a.active,
+.mobile-menu nav a:active {
+  color: var(--white);
+}
+.mobile-menu-mail {
+  font-weight: 700;
+}
+@keyframes menuOpen {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0); }
+}
+[id] {
+  scroll-margin-top: 64px;
+}
+
+/* =========================
+   SOCIOADDICT FILM
+========================= */
+.socio {
+  margin-bottom: clamp(48px, 6vw, 88px);
+}
+.socio-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--red);
+  overflow: hidden;
+}
+.socio-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.socio-toggle {
+  margin-top: 16px;
+  background: var(--black);
+  color: var(--white);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 11px 16px;
+}
+.socio-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+  margin-top: 20px;
+  color: var(--black);
+}
+.socio-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.7rem, 3.6vw, 3.2rem);
+  line-height: 1;
+}
+.socio-desc {
+  font-size: 1.02rem;
+  line-height: 1.5;
+  max-width: 54ch;
+}
+@media (max-width: 860px) {
+  .main-nav,
+  .nav-start {
+    display: none;
+  }
+  .site-header,
+  .site-header.scrolled {
+    grid-template-columns: 1fr auto;
+  }
+  .menu-toggle {
+    display: block;
+  }
+  .socio-media {
+    margin: 0 calc(-1 * clamp(20px, 4vw, 56px));
+  }
+  .socio-meta {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+@media (min-width: 861px) {
+  .mobile-menu {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-marker { transition: none; }
+  .mobile-menu { animation: none; }
+}
+.socio-toggle:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
 }

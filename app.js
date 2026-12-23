@@ -41,6 +41,41 @@ const PROJECTS = {
 // Header scroll state & active nav link
 const header = document.querySelector('.site-header');
 const navLinks = document.querySelectorAll('.nav-link');
+const navMarker = document.getElementById('navMarker');
+const mobileMenu = document.getElementById('mobileMenu');
+const menuToggle = document.getElementById('menuToggle');
+let activeId = 'hero';
+
+function moveMarker() {
+  const link = document.querySelector('.nav-link.active');
+  if (link) navMarker.style.transform = `translateX(${link.offsetLeft}px) scaleX(${link.offsetWidth / 100})`;
+}
+
+function setActive(id) {
+  if (id === activeId) return;
+  activeId = id;
+  navLinks.forEach((link) => link.classList.toggle('active', link.dataset.nav === id));
+  mobileMenu.querySelectorAll('nav a').forEach((link) => link.classList.toggle('active', link.hash === `#${id}`));
+  moveMarker();
+}
+
+function toggleMenu(open) {
+  mobileMenu.hidden = !open;
+  menuToggle.setAttribute('aria-expanded', String(open));
+  menuToggle.textContent = open ? 'Close' : 'Menu';
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+
+moveMarker();
+document.fonts?.ready.then(moveMarker);
+window.addEventListener('resize', () => {
+  moveMarker();
+  if (window.innerWidth > 860 && !mobileMenu.hidden) toggleMenu(false);
+});
+menuToggle.addEventListener('click', () => toggleMenu(mobileMenu.hidden));
+mobileMenu.addEventListener('click', (e) => {
+  if (e.target.closest('a')) toggleMenu(false);
+});
 
 window.addEventListener('scroll', () => {
   if (window.scrollY > window.innerHeight * 0.72) {
@@ -57,10 +92,8 @@ window.addEventListener('scroll', () => {
       current = id;
     }
   }
-  navLinks.forEach((link) => {
-    link.classList.toggle('active', link.dataset.nav === current);
-  });
-});
+  setActive(current);
+}, { passive: true });
 
 // Project filtering
 const filterPills = document.querySelectorAll('.filter-pill');
@@ -145,7 +178,12 @@ document.getElementById('closeInquiryModal')?.addEventListener('click', closeMod
 });
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeModals();
+  if (e.key !== 'Escape') return;
+  if (!mobileMenu.hidden) {
+    toggleMenu(false);
+    menuToggle.focus();
+  }
+  closeModals();
 });
 
 // Both forms open the visitor's email app with the message filled in
@@ -265,4 +303,23 @@ if (window.matchMedia('(pointer: fine)').matches) {
       btn.style.transform = '';
     });
   });
+}
+
+// Socioaddict film: plays only while it is on screen, and can be paused
+const film = document.getElementById('socioFilm');
+const filmToggle = document.getElementById('socioToggle');
+if (film && filmToggle) {
+  let wanted = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const play = () => film.play().catch(() => {});
+  film.addEventListener('play', () => (filmToggle.textContent = 'Pause film'));
+  film.addEventListener('pause', () => (filmToggle.textContent = 'Play film'));
+  filmToggle.addEventListener('click', () => {
+    wanted = film.paused;
+    if (wanted) play();
+    else film.pause();
+  });
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && wanted) play();
+    else film.pause();
+  }, { threshold: 0.25 }).observe(film);
 }
