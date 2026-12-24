@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Geometric brand shapes moving across a grid in red, white and black">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A0A0A"/><stop offset="1" stop-color="#111111"/></linearGradient>
+  <radialGradient id="glowA" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#E62E14" stop-opacity="0.55"/><stop offset="1" stop-color="#E62E14" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glowB" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ff5a3d" stop-opacity="0.45"/><stop offset="1" stop-color="#ff5a3d" stop-opacity="0"/></radialGradient>
+  <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#FFFFFF" opacity="0.08"/></pattern>
+</defs>
+<style>
+  text { font-family: &#39;Syne&#39;, &#39;Anton&#39;, sans-serif; }
+  .m-blob { animation: drift 14s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+  .m-blob2 { animation: drift 18s ease-in-out infinite alternate-reverse; transform-box: fill-box; transform-origin: center; }
+  .m-frame { animation: float 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .m-b { animation-delay: -2s; } .m-c { animation-delay: -4s; }
+  .m-pulse { animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .m-playhead { animation: scan 5s linear infinite; }
+  .m-bar { animation: eq 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .m-word { animation: pop 4.5s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  .m-w2 { animation-delay: .5s; } .m-w3 { animation-delay: 1s; }
+  .m-divider, .m-wipe { animation: wipe 6s ease-in-out infinite alternate; }
+  .m-flare { animation: pulse 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .m-sweep { animation: sweep 7s ease-in-out infinite; }
+  @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(60px,-40px) scale(1.15); } }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+  @keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.06); opacity: .85; } }
+  @keyframes scan { from { transform: translateX(-140px); } to { transform: translateX(270px); } }
+  @keyframes eq { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(.45); } }
+  @keyframes pop { 0%,8% { transform: scale(.6); opacity: 0; } 14%,85% { transform: scale(1); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+  @keyframes wipe { from { transform: translateX(0); } to { transform: translateX(-60px); } }
+  @keyframes sweep { 0% { transform: translateX(-400px); } 60%,100% { transform: translateX(1400px); } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<rect width="1200" height="630" fill="url(#dots)"/>
+<circle class="m-blob" cx="519" cy="120" r="320" fill="url(#glowA)"/>
+<circle class="m-blob2" cx="1000" cy="570" r="300" fill="url(#glowB)"/>
+<rect class="m-sweep" x="0" y="0" width="120" height="630" fill="#FFFFFF" opacity="0.04" transform="skewX(-20)"/>
+<g>
+  <rect x="80" y="97.5" rx="16" height="34" width="92" fill="#E62E14"/>
+  <text x="96" y="120.5" font-size="16" font-weight="700" letter-spacing="2" fill="#FFFFFF">MOTION</text>
+  <text font-size="50" font-weight="800" fill="#FFFFFF" letter-spacing="-1"><tspan x="80" y="217.5">What Is a Brand Motion</tspan><tspan x="80" y="273.5">System? A Founder&#39;s</tspan><tspan x="80" y="329.5">Guide to Brands That</tspan><tspan x="80" y="385.5">Move</tspan></text>
+  <text x="80" y="574" font-size="20" font-weight="700" fill="#a8a8a8" letter-spacing="1">SHÆXOR</text>
+  <rect x="80" y="586" width="64" height="4" rx="2" fill="#ff5a3d"/>
+</g>
+
+  <g transform="translate(800 110)">
+    <g opacity="0.35" stroke="rgba(226,226,226,0.14)"><line x1="0" y1="0" x2="0" y2="400"/><line x1="0" y1="0" x2="360" y2="0"/><line x1="45" y1="0" x2="45" y2="400"/><line x1="0" y1="50" x2="360" y2="50"/><line x1="90" y1="0" x2="90" y2="400"/><line x1="0" y1="100" x2="360" y2="100"/><line x1="135" y1="0" x2="135" y2="400"/><line x1="0" y1="150" x2="360" y2="150"/><line x1="180" y1="0" x2="180" y2="400"/><line x1="0" y1="200" x2="360" y2="200"/><line x1="225" y1="0" x2="225" y2="400"/><line x1="0" y1="250" x2="360" y2="250"/><line x1="270" y1="0" x2="270" y2="400"/><line x1="0" y1="300" x2="360" y2="300"/><line x1="315" y1="0" x2="315" y2="400"/><line x1="0" y1="350" x2="360" y2="350"/><line x1="360" y1="0" x2="360" y2="400"/><line x1="0" y1="400" x2="360" y2="400"/></g>
+    <rect class="m-frame m-a" x="40" y="60" width="160" height="160" fill="#E62E14"/>
+    <circle class="m-frame m-b" cx="250" cy="250" r="90" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+    <rect class="m-frame m-c" x="150" y="300" width="200" height="40" fill="#ff5a3d"/>
+  </g>
+</svg>
