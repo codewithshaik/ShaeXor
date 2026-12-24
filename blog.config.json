@@ -1,0 +1,80 @@
+{
+  "site": {
+    "name": "SHÆXOR",
+    "url": "https://shaexor.store",
+    "home": "/",
+    "ogImage": "/images/brand-lockup-1100.webp",
+    "language": "en",
+    "locale": "en_US"
+  },
+  "blog": {
+    "title": "Journal",
+    "seoTitle": "Journal: Brand Identity, Motion and Creative Direction | SHÆXOR",
+    "heading": "Notes on brands that refuse to blend in",
+    "kicker": "SHÆXOR journal",
+    "description": "Ideas and practical guides on brand identity, motion systems, art direction, photography and digital experiences from SHÆXOR, a creative studio in Hyderabad.",
+    "path": "/blog",
+    "indexPath": "/blog/",
+    "contentDir": "content/blog",
+    "outDir": "dist/blog",
+    "mode": "static",
+    "postsPerPage": 9,
+    "categories": ["Brand", "Motion", "Art direction", "Digital"],
+    "authors": {
+      "shaexor": { "name": "SHÆXOR Studio", "role": "Creative production studio", "type": "Organization", "bio": "An independent creative studio in Hyderabad building brand identities, campaigns, motion systems and digital experiences." }
+    }
+  },
+  "theme": {
+    "bg": "#0A0A0A", "surface": "#111111", "surface2": "#1a1a1a", "border": "rgba(226,226,226,0.14)",
+    "text": "#FFFFFF", "muted": "#a8a8a8", "accent": "#E62E14", "accent2": "#ff5a3d", "accentInk": "#FFFFFF",
+    "fontDisplay": "'Syne', 'Anton', sans-serif",
+    "fontBody": "'Onest', -apple-system, BlinkMacSystemFont, sans-serif",
+    "fontMono": "'JetBrains Mono', monospace",
+    "radius": "6px",
+    "fontsCss": "/fonts/fonts.css"
+  },
+  "nav": [
+    { "label": "Work", "href": "/#work" },
+    { "label": "Services", "href": "/#results" },
+    { "label": "Studio", "href": "/#studio" },
+    { "label": "Journal", "href": "/blog/" },
+    { "label": "Contact", "href": "/#contact" }
+  ],
+  "headerCta": { "label": "Start a project", "href": "/#contact" },
+  "cta": {
+    "kicker": "SHÆXOR studio",
+    "title": "Building something bold? Let's make it unmissable.",
+    "text": "Brand architecture, art direction and photography, digital experiences and motion systems, from one studio.",
+    "label": "Start a project",
+    "href": "/#contact",
+    "secondaryLabel": "See our work",
+    "secondaryHref": "/#work"
+  },
+  "footer": {
+    "text": "Creative production studio. Brand architecture, spatial and OOH, digital systems. Est. 2026, Hyderabad.",
+    "groups": [
+      { "title": "Studio", "links": [ { "label": "Work", "href": "/#work" }, { "label": "Services", "href": "/#results" }, { "label": "Studio", "href": "/#studio" } ] },
+      { "title": "Contact", "links": [ { "label": "Start a project", "href": "/#contact" }, { "label": "admin@shaexor.store", "href": "mailto:admin@shaexor.store" } ] }
+    ]
+  },
+  "internalLinks": [
+    { "phrase": "brand architecture", "href": "/#results" },
+    { "phrase": "start a project", "href": "/#contact" }
+  ],
+  "knownPaths": ["/", "/#work", "/#results", "/#studio", "/#contact", "/#universe"],
+  "facts": [
+    "SHÆXOR is an independent creative production studio in Hyderabad, established in 2026.",
+    "Services: brand architecture and identity, art direction and photography, digital and interactive web, motion and 3D systems, spatial and out-of-home campaigns.",
+    "Brand system: red #E62E14, black #0A0A0A, grey #E2E2E2, white; display type Syne and Benzin, body type Onest.",
+    "Contact: admin@shaexor.store."
+  ],
+  "research": {
+    "seeds": ["brand identity design", "motion branding", "creative agency hyderabad", "brand guidelines", "art direction"],
+    "relevantTerms": ["brand", "identity", "motion", "logo", "agency", "design", "campaign", "hyderabad"],
+    "excludeTerms": ["free logo maker"],
+    "language": "en",
+    "country": "in"
+  },
+  "review": { "minWords": 900, "maxWords": 2600, "minInternalLinks": 2, "bannedPhrases": [] },
+  "indexing": { "indexNowKey": "", "gscProperty": "sc-domain:shaexor.store" }
+}

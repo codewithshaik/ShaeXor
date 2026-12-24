@@ -1,0 +1,42 @@
+name: Journal scheduled publishing
+
+# Once a day, checks whether an approved, scheduled journal post's time has come but the live
+# sitemap does not list it yet. If so, it rebuilds and deploys the site to Cloudflare, then tells
+# IndexNow search engines about the new pages.
+#
+# Setup (one time, by the site owner): add repository secrets CLOUDFLARE_API_TOKEN (a token with
+# "Edit Cloudflare Workers" permission) and CLOUDFLARE_ACCOUNT_ID. Until both exist this workflow
+# only reports what is due.
+
+on:
+  schedule:
+    - cron: "30 4 * * *" # 10:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Find posts whose publish time has come
+        id: due
+        run: |
+          result=$(node blog-engine/cli.mjs due)
+          echo "$result"
+          echo "result=$result" >> "$GITHUB_OUTPUT"
+      - name: Build and deploy to Cloudflare
+        if: fromJSON(steps.due.outputs.result).changed && env.CLOUDFLARE_API_TOKEN != ''
+        run: npx --yes wrangler@4 deploy
+      - name: Tell IndexNow search engines
+        if: fromJSON(steps.due.outputs.result).changed && env.CLOUDFLARE_API_TOKEN != ''
+        continue-on-error: true
+        run: node blog-engine/cli.mjs indexnow --due
